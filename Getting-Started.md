@@ -1,0 +1,153 @@
+-- (draft)
+
+This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT.
+
+Please note that I cannot teach you how to configure a router, though. The tutorial will run a couple of extremely simple single-client networks and explain the situation so you can build on top of it.
+If you don't need this much theory, maybe you just want to skip to the project's [INSTALL](https://github.com/NICMx/NAT64/blob/master/INSTALL) file instead (which is sort of a summary of this).
+
+# Background
+
+Here's the deal:
+
+Say you want to upgrade your network to IPv6 and you still want access to the IPv4 Internet.
+Your situation will probably look like this:
+
+![Initial state](https://dl.dropboxusercontent.com/u/95836775/Jool/1.png)
+
+I'm going to over-simplify this, and assume your network and the Internet are a single computer each (hence ignoring routers). Also, for the first half of the thing we'll leave the DNS out of the equation. We will also configure addresses manually, since DHCP is not affected by NAT64:
+
+![Simplified initial state](https://dl.dropboxusercontent.com/u/95836775/Jool/2.png)
+
+This will also minimize your pain if you're just becoming acquainted with Jool, since you will only need three boxes, all of which can be simple personal computers.
+
+In order to deploy Jool, you want to throw in a Linux machine:
+
+![Dual-stack Linux in between.](https://dl.dropboxusercontent.com/u/95836775/Jool/3.png)
+
+This computer needs to fulfill the following requirements:
+
+* Kernel version 2.6.38 to 3.9.2. Higher versions are probably fine, but we haven't tested them. (TODO: Document how one normally upgrades or downgrades the kernel?)
+
+`	$ uname -r`
+
+![uname - Sample](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-uname.png)
+
+* Have at least two interfaces (One for IPv4, one for IPv6).
+
+`	$ ifconfig`
+
+![Ifconfig - sample](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-ifconfig.png)
+
+# Compilation and Installation
+
+I can't provide binaries for you to download. Because they depend on architecture, kernel version and maybe other stuff, you will have to compile the source, which means you need a few tools.
+And sorry; we don't have a configure script yet, but here's a walkthrough.
+
+You need:
+* Jool. Press the "Download ZIP" button at https://github.com/NICMx/NAT64.
+* unzip (just to extract Jool): `(TODO)`
+* gcc and make. This is distro-specific. Here's a few pointers, depending on your packaging tool:
+	- Apt-get (Debian): `$ apt-get install build-essential`
+	- Pacman (Arch Linux): `$ pacman -S base-devel`
+	- Zypper (OpenSUSE): `$ zypper install gcc make`
+	- If you're using Ubuntu or CentOS, you should already have them.
+* Your kernel headers (Any kernel module depends on these):
+	- Apt-get (Debian, Ubuntu): `$ apt-get install linux-headers-$(uname -r)`
+	- Pacman (Arch Linux): `$ pacman -S base-devel` (Right, you don't have to do it again.)
+	- If you're using CentOS: `$ apt-get install linux-headers-3.2.0-4-amd64` (TODO - $(uname -r) doesn't work?)
+	- Zypper (OpenSUSE): `$ zypper install kernel-source`
+* (And just to make sure Jool works as expected) ethtool
+	- Apt-get: `$ apt-get install ethtool`
+	- Pacman: `$ pacman -S ethtool`
+	- Zypper: `$ zypper install ethtool`
+
+Now compile it:
+
+`	$ unzip NAT64-master.zip`
+
+`	$ cd NAT64-master/mod`
+
+`	NAT64-master/mod$ make`
+
+Then copy the binaries to your system's module pool:
+
+`	NAT64-master/mod$ make modules_install`
+
+And finally make your system aware of the new module:
+
+`	NAT64-master/mod$ depmod`
+
+Well, the binaries are ready, but before running them you want to configure your everything a little:
+
+# Configuration
+
+For the rest of the tutorial, I will assume the following setup:
+
+![Planned addresses](https://dl.dropboxusercontent.com/u/95836775/Jool/4.png)
+
+I probably don't need to tell you how to configure your network manually, but here is one way:
+
+* Configure node B
+* Configure node A
+* Configure node C
+
+Note that nodes A and C still have no way to interact with each other. Before we allow them to, make sure you're on the right track:
+
+![Pings from node A](https://dl.dropboxusercontent.com/u/95836775/Jool/Mac-pings.png)
+
+![Pings from node C](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-pings.png)
+
+![Pings from node B](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-pings.png)
+
+The network is out of the way now, so let's get cracking with Jool:
+
+First, turn node B into a router. In and of itself, NAT64 is just the packet translation mechanism; everything routing-related is taken from Linux's existing functionality. So if node B needs to know where it should be forwarding stuff, enable it:
+
+`	$ sudo sysctl -w net.ipv4.conf.all.forwarding=1`
+
+`	$ sudo sysctl -w net.ipv6.conf.all.forwarding=1`
+
+We've come to realize enabling forwarding does not get you rid of [offloading](http://en.wikipedia.org/wiki/TCP_offload_engine). Though it does add too much functionality to routers for comfort, offloading is particularly hazardous in a IPv6-featuring environment since IPv6 routers are not expected to reassemble or create fragments. If your kernel supports it, the following command will massively improve performance.
+
+`	TODO`
+
+Finally, the RFC demands us to get rid of martian packets (even if it didn't, it's still a good idea). We didn't include it in Jool itself since it comes, often by default, in Linux itself.
+
+`	$ sudo sysctl -w net.ipv4.conf.all.log_martians=1`
+
+`	(TODO hey, that looks like it only applies to IPv4)`
+
+And we're done. The following command will stick Jool to your Kernel. It uses by default addresses 192.168.2.1 through 192.168.2.4 as its IPv4 pool, and prefix 64:ff9b::/96 as its IPv6 pool.
+
+`	$ modprobe jool`
+
+You know you've done everything correctly if you can ping node A from node C using the prefix + node A's address as the target IPv6 address.
+
+![Translated pings](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-ICMP.png)
+
+If you know your network sniffing, you can see packets being translated on node B:
+
+![Wireshark output](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-Ws.png)
+
+If you publish a server on node A, you can see it from C as well:
+
+![Translated HTTP messages](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-TCP.png)
+
+# Explanation
+
+So what is going on?
+
+1. Node C creates a packet for someone called "64:ff9b::192.168.0.1". It can tell it doesn't belong to its own network, so the packet is sent to its default gateway, node B.
+2. Node B then realizes the destination address contains the NAT64 prefix so Jool gets to process it. Among several modifications it does to the layer 3 and layer 4 headers, it strips the prefix from the destination and sets one from its own pool as the source. The result is a packet that goes to 192.168.0.1 from (say) 192.168.2.1.
+3. Completely unaware of the translation, node C answers what it perceives as your average IPv4 packet. Thus a response from 192.168.0.1 to 192.168.2.1 is born.
+4. Node B again realizes that the destination address belongs to one of its pools, so before any routing happens Jool gets to meddle with the packet.
+Jool _remembers_ that C previously wrote to someone who ended up being 192.168.0.1, so it infers the new packet is the response to that. As such, it forwards the data to C.
+5. Again completely unaware of the translation, node C receives the answer as if nothing weird just happened.
+
+You might realize that all of this is possible because "192.168.0.1" is encoded inside of "64:ff9b::192.168.0.1". This being the case, you can also draw the conclusion that node A cannot be the one who starts the communication, since "64:ff9b::192.168.0.1" cannot be encoded inside of "192.168.0.1" and also Jool wouln't be able to _remember_ a mapping of addresses that never happened.
+
+And then you might want to realize that I just explained NAT to you, except with IPv6 in one side of the equation. Hence "NAT-six-four".
+
+# DNS
+
+TODO
