@@ -85,6 +85,8 @@ For the rest of the tutorial, I will assume the following setup:
 
 ![Planned addresses](https://dl.dropboxusercontent.com/u/95836775/Jool/4.png)
 
+(Do not mind the outer OSs; the variety just means you can put there whatever you want.)
+
 I probably don't need to tell you how to configure your network manually, but here is one way:
 
 * Configure node B
