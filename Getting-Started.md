@@ -1,6 +1,6 @@
 -- (draft)
 
-This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT.
+This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT (though it won't hurt you if you do).
 
 Please note that I cannot teach you how to configure a router, though. The tutorial will run a couple of extremely simple single-client networks and explain the situation so you can build on top of it.
 If you don't need this much theory, maybe you just want to skip to the project's [INSTALL](https://github.com/NICMx/NAT64/blob/master/INSTALL) file instead (which is sort of a summary of this).
@@ -49,7 +49,8 @@ And sorry; we don't have a configure script yet, but here's a walkthrough.
 
 You need:
 * Jool. Press the "Download ZIP" button at https://github.com/NICMx/NAT64.
-* unzip (just to extract Jool): `(TODO)`
+* unzip (just to extract Jool).
+	- Most distros feature it by default.
 * gcc and make. This is distro-specific. Here's a few pointers, depending on your packaging tool:
 	- Apt-get (Debian): `$ apt-get install build-essential`
 	- Pacman (Arch Linux): `$ pacman -S base-devel`
@@ -58,7 +59,7 @@ You need:
 * Your kernel headers (Any kernel module depends on these):
 	- Apt-get (Debian, Ubuntu): `$ apt-get install linux-headers-$(uname -r)`
 	- Pacman (Arch Linux): `$ pacman -S base-devel` (Right, you don't have to do it again.)
-	- If you're using CentOS: `$ apt-get install linux-headers-3.2.0-4-amd64` (TODO - $(uname -r) doesn't work?)
+	- If you're using CentOS: `$ apt-get install linux-headers-$(uname -r)`
 	- Zypper (OpenSUSE): `$ zypper install kernel-source`
 * (And just to make sure Jool works as expected) ethtool
 	- Apt-get: `$ apt-get install ethtool`
@@ -104,9 +105,10 @@ I probably don't need to tell you how to configure your network manually, but he
 sudo stop network-manager
 # Configure the cord.
 sudo ifconfig eth0 inet6 add fd13:54a9:078e:3c16::1/64
-# Create a wireless network so Node A can find us.
+# Create a wireless network so Node A can find us
+# (Note, we only have to do this because we chose to use a wireless interface, see the diagram).
 sudo iwconfig wlan0 mode Ad-hoc essid jool
-# Configure the air.`
+# Configure the air.
 sudo ifconfig wlan0 192.168.0.2 netmask 255.255.255.0 up
 ```
 
