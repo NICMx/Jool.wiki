@@ -29,14 +29,16 @@ This computer needs to fulfill the following requirements:
 * Kernel version 2.6.38 to 3.9.2. Higher versions are probably fine, but we haven't tested them. (TODO: Document how one normally upgrades or downgrades the kernel?)
 
 ```bash
-	$ uname -r
+$ uname -r
 ```
 
 ![uname - Sample](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-uname.png)
 
 * Have at least two interfaces (One for IPv4, one for IPv6).
 
-`	$ ifconfig`
+```bash
+$ ifconfig
+```
 
 ![Ifconfig - sample](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-ifconfig.png)
 
@@ -65,19 +67,23 @@ You need:
 
 Now compile it:
 
-`	$ unzip NAT64-master.zip`
-
-`	$ cd NAT64-master/mod`
-
-`	NAT64-master/mod$ make`
+```bash
+$ unzip NAT64-master.zip
+$ cd NAT64-master/mod
+NAT64-master/mod$ make
+```
 
 Then copy the binaries to your system's module pool:
 
-`	NAT64-master/mod$ make modules_install`
+```bash
+NAT64-master/mod$ make modules_install
+```
 
 And finally make your system aware of the new module:
 
-`	NAT64-master/mod$ depmod`
+```bash
+NAT64-master/mod$ depmod
+```
 
 Well, the binaries are ready, but before running them you want to configure your everything a little:
 
@@ -89,7 +95,7 @@ For the rest of the tutorial, I will assume the following setup:
 
 (Do not mind the outer OSs; the variety just means you can put there whatever you want.)
 
-I probably don't need to tell you how to configure your network manually, but here is one way:
+I probably don't need to tell you how to configure your network manually, but here is one way for each of the operative systems pictured above:
 
 * Configure node B
 
@@ -138,23 +144,29 @@ The network is out of the way now, so let's get cracking with Jool:
 
 First, turn node B into a router. In and of itself, NAT64 is just the packet translation mechanism; everything routing-related is taken from Linux's existing functionality. So if node B needs to know where it should be forwarding stuff, enable it:
 
-`	$ sudo sysctl -w net.ipv4.conf.all.forwarding=1`
-
-`	$ sudo sysctl -w net.ipv6.conf.all.forwarding=1`
+```bash
+$ sudo sysctl -w net.ipv4.conf.all.forwarding=1
+$ sudo sysctl -w net.ipv6.conf.all.forwarding=1
+```
 
 We've come to realize enabling forwarding does not get you rid of [offloading](http://en.wikipedia.org/wiki/TCP_offload_engine). Though it does add too much functionality to routers for comfort, offloading is particularly hazardous in a IPv6-featuring environment since IPv6 routers are not expected to reassemble or create fragments. If your kernel supports it, the following command will massively improve performance.
 
-`	TODO`
+```bash
+$ sudo ethtool --offload eth0 gso off gro off tso off
+```
 
 Finally, the RFC demands us to get rid of martian packets (even if it didn't, it's still a good idea). We didn't include it in Jool itself since it comes, often by default, in Linux itself.
 
-`	$ sudo sysctl -w net.ipv4.conf.all.log_martians=1`
-
-`	(TODO hey, that looks like it only applies to IPv4)`
+```bash
+$ sudo sysctl -w net.ipv4.conf.all.log_martians=1
+(TODO hey, that looks like it only applies to IPv4)
+```
 
 And we're done. The following command will stick Jool to your Kernel. It uses by default addresses 192.168.2.1 through 192.168.2.4 as its IPv4 pool, and prefix 64:ff9b::/96 as its IPv6 pool.
 
-`	$ modprobe jool`
+```bash
+$ modprobe jool
+```
 
 You know you've done everything correctly if you can ping node A from node C using the prefix + node A's address as the target IPv6 address.
 
