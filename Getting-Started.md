@@ -28,7 +28,9 @@ This computer needs to fulfill the following requirements:
 
 * Kernel version 2.6.38 to 3.9.2. Higher versions are probably fine, but we haven't tested them. (TODO: Document how one normally upgrades or downgrades the kernel?)
 
-`	$ uname -r`
+```bash
+	$ uname -r
+```
 
 ![uname - Sample](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-uname.png)
 
@@ -90,8 +92,39 @@ For the rest of the tutorial, I will assume the following setup:
 I probably don't need to tell you how to configure your network manually, but here is one way:
 
 * Configure node B
+
+```bash
+# Turn off the network manager because we're badass like that.
+sudo stop network-manager
+# Configure the cord.
+sudo ifconfig eth0 inet6 add fd13:54a9:078e:3c16::1/64
+# Create a wireless network so Node A can find us.
+sudo iwconfig wlan0 mode Ad-hoc essid jool
+# Configure the air.`
+sudo ifconfig wlan0 192.168.0.2 netmask 255.255.255.0 up
+```
+
 * Configure node A
+
+Apple menu > System Preferences > Network. Open the Wi-Fi configuration, open the "Network Name" menu and find the "jool" Network we created on Node B:
+
+![Manual wireless on Mac](https://dl.dropboxusercontent.com/u/95836775/Jool/Mac-config1.png)
+
+Then press the "Advanced..." button and fill in using the design above:
+
+![Manual addresses on Mac](https://dl.dropboxusercontent.com/u/95836775/Jool/Mac-config2.png)
+
+Press "OK", press "Apply", close.
+
 * Configure node C
+
+Open the Local Network Adapter settings, turn IPv6 on and IPv4 off:
+
+TODO
+
+Then open the Ipv6 Protocol Version 6 (TCP/IP) Properties:
+
+![Manual addresses on Windows](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-config.png)
 
 Note that nodes A and C still have no way to interact with each other. Before we allow them to, make sure you're on the right track:
 
