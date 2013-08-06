@@ -1,6 +1,6 @@
 -- (draft)
 
-This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT (though it won't hurt you if you do).
+This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT (though it won't hurt you if you are).
 
 Please note that I cannot teach you how to configure a router, though. The tutorial will run a couple of extremely simple single-client networks and explain the situation so you can build on top of it.
 If you don't need this much theory, maybe you just want to skip to the project's [INSTALL](https://github.com/NICMx/NAT64/blob/master/INSTALL) file instead (which is sort of a summary of this).
