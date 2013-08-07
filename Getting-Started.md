@@ -128,11 +128,11 @@ Press "OK", press "Apply", close.
 
 Open the Local Network Adapter settings, turn IPv6 on and IPv4 off:
 
-TODO
+![IPv6 on Windows](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-config1.png)
 
 Then open the Ipv6 Protocol Version 6 (TCP/IP) Properties:
 
-![Manual addresses on Windows](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-config.png)
+![Manual addresses on Windows](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-config2.png)
 
 Note that nodes A and C still have no way to interact with each other. Before we allow them to, make sure you're on the right track:
 
