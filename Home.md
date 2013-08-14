@@ -1,8 +1,10 @@
-Welcome to the ITESM-NAT64 team wiki! Here you can find some information on Jool, an implementation of RFC6146 (stateful NAT64).
+Welcome to the ITESM-NAT64 team wiki! Here you can find some information on Jool, an implementation of RFC6146 (stateful NAT64). We aim to be 100% 6146-compliant, though at the moment we're three features away from the goal. We're missing the following:
 
-If you want to skip this, [here](https://github.com/NICMx/NAT64/wiki/Getting-Started) is how to get the software running.
+* [Fragmentation](https://github.com/NICMx/NAT64/issues/59) (Jool mostly drops fragments).
+* [Filtering rules] (https://github.com/NICMx/NAT64/issues/41).
+* [Simultaneous open of TCP connections] (https://github.com/NICMx/NAT64/issues/58).
 
-Cheers!
+If you already know NAT64, [here](https://github.com/NICMx/NAT64/wiki/Getting-Started) is how to get the software running. Otherwise here's an introduction:
 
 # FAQ
 
