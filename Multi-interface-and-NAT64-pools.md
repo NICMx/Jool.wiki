@@ -90,7 +90,7 @@ $ sysctl -w net.ipv4.conf.all.log_martians=1
 This time we're not using the default pool, so we have to specify it during insertion:
 
 ```bash
-$ insmod jool pool4=1.1.1.2,2.2.2.2
+$ modprobe jool pool4=1.1.1.2,2.2.2.2
 ```
 
 If your pings work, so does your TCP and UDP traffic:
