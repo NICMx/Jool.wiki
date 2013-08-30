@@ -13,33 +13,33 @@ But we'll keep it dead-simple for now:
 Node A:
 
 ```bash
-# service network-manager stop
-# ifconfig eth0 1.1.1.11 netmask 255.255.255.0 up
-# ip route add default via 1.1.1.10 dev eth0
+$ service network-manager stop
+$ ifconfig eth0 1.1.1.11 netmask 255.255.255.0 up
+$ ip route add default via 1.1.1.10 dev eth0
 ```
 
 Node B:
 
 ```bash
-# service network-manager stop
-# ifconfig eth0 2.2.2.11 netmask 255.255.255.0 up
-# ip route add default via 2.2.2.10 dev eth0
+$ service network-manager stop
+$ ifconfig eth0 2.2.2.11 netmask 255.255.255.0 up
+$ ip route add default via 2.2.2.10 dev eth0
 ```
 
 Node C:
 
 ```bash
-# service network-manager stop
-# ifconfig eth0 add c0ca::11/96 up
-# ip route add default via c0ca::10 dev eth0
+$ service network-manager stop
+$ ifconfig eth0 add c0ca::11/96 up
+$ ip route add default via c0ca::10 dev eth0
 ```
 
 Node D:
 
 ```bash
-# service network-manager stop
-# ifconfig eth0 add baca::11/96 up
-# ip route add default via baca::10 dev eth0
+$ service network-manager stop
+$ ifconfig eth0 add baca::11/96 up
+$ ip route add default via baca::10 dev eth0
 ```
 
 Now's a good time to explain the concept of pools.
@@ -59,17 +59,17 @@ In the diagram above, we chose addresses ending in .10 as the node addresses and
 Node N64:
 
 ```bash
-# service network-manager stop
-#
-# ifconfig eth0 1.1.1.10 netmask 255.255.255.0 up   # node address
-# ifconfig eth0:1 1.1.1.2 netmask 255.255.255.0 up  # Virtual/Jool/pool address.
-#
-# ifconfig eth1 2.2.2.10 netmask 255.255.255.0 up   # node address
-# ifconfig eth1:1 2.2.2.2 netmask 255.255.255.0 up  # Virtual/Jool/pool address.
-#
-# ifconfig eth2 add c0ca::2/96 up
-#
-# ifconfig eth3 add baca::2/96 up
+$ service network-manager stop
+$ # Interface towards node A.
+$ ifconfig eth0 1.1.1.10 netmask 255.255.255.0 up   # node address
+$ ifconfig eth0:1 1.1.1.2 netmask 255.255.255.0 up  # Virtual/Jool/pool address.
+$ # Interface towards node B.
+$ ifconfig eth1 2.2.2.10 netmask 255.255.255.0 up   # node address
+$ ifconfig eth1:1 2.2.2.2 netmask 255.255.255.0 up  # Virtual/Jool/pool address.
+$ # Interface towards node C.
+$ ifconfig eth2 add c0ca::2/96 up
+$ # Interface towards node D.
+$ ifconfig eth3 add baca::2/96 up
 ```
 
 Registering the virtual interfaces is not actually a requirement of Jool; Linux has to know it so it can answer [ARP requests](http://en.wikipedia.org/wiki/Address_Resolution_Protocol).
@@ -78,19 +78,19 @@ This is the reason why we didn't need the virtual interfaces in the previous tut
 
 To sum things up, if you can afford to have pools with "alien" addresses (i. e. as in the previous tutorial), you can get away with no virtual interfaces. Pools in the same network might sit better with most people and configurations though, since they make the NAT64 look like some average node in the network. We have yet to hear more opinions, though.
 
-Now, the Jool dance (Still Node N64):
+Now, the Jool dance (Still node N64):
 
 ```bash
-# modprobe ipv6
-# sysctl -w net.ipv4.conf.all.forwarding=1
-# sysctl -w net.ipv6.conf.all.forwarding=1
-# sysctl -w net.ipv4.conf.all.log_martians=1
+$ modprobe ipv6
+$ sysctl -w net.ipv4.conf.all.forwarding=1
+$ sysctl -w net.ipv6.conf.all.forwarding=1
+$ sysctl -w net.ipv4.conf.all.log_martians=1
 ```
 
 This time we're not using the default pool, so we have to specify it during insertion:
 
 ```bash
-# insmod jool pool4=1.1.1.2,2.2.2.2
+$ insmod jool pool4=1.1.1.2,2.2.2.2
 ```
 
 If your pings work, so does your TCP and UDP traffic:
@@ -104,3 +104,5 @@ Now we can finally start talking about the NAT64's multiport situation.
 One thing to note: The NAT64 only has one IPv4 pool, and there is no real link between its addresses and the interfaces' addresses (especially considering that you can run the module without virtual interfaces). This means that nothing will ensure that packets destined to B will use 2.2.2.2 as source address; they can very well use 1.1.1.2, so you need to consider this when you design your network.
 
 The RFC is rather vague regarding this behaviour. If you think it should be changed, please [post an issue](https://github.com/NICMx/NAT64/issues?state=open) or mail me (aleiva@nic.mx).
+
+Thanks.
