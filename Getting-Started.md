@@ -197,6 +197,8 @@ You might realize that all of this is possible because "192.168.0.1" is encoded 
 
 And then you might want to realize that I just explained NAT to you, except with IPv6 in one side of the equation. Hence "NAT-six-four".
 
+See the [next tutorial](https://github.com/NICMx/NAT64/wiki/Multi-interface-and-NAT64-pools) for further insight.
+
 # DNS
 
 TODO
