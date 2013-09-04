@@ -1,8 +1,10 @@
 Offloading is a technique meant to optimize network throughput. Born from the observation that processing a single large packet is significantly faster than processing several small ones, the idea is to combine several packets from a common stream on reception and fooling the rest of the system into thinking that the new packet was the real one all along.
 
-Here's and example for the visual-oriented. This is how packets are normally processed (For the moment, assume the Internet layer holds IPv4):
+Here's and example for the visual-oriented. This is how packets are normally processed (no offloading):
 
 ![No offload](https://dl.dropboxusercontent.com/u/95836775/Jool/Offload-1.svg)
+
+(For the moment, assume the Internet layer holds IPv4.)
 
 There are two streams here. The yellow one consists of three very small packets:
 
@@ -16,11 +18,13 @@ And the blue one has somewhat larger packets:
 2. bytes 600 to 1199
 3. bytes 1200 to 1799
 
-There are several ways to implement offloading. Pictured below is a simplified version of what a NIC could do:
+There are several ways to implement offloading. Pictured below is a simplified version of what a NIC could perhaps do:
 
 ![Offload done right](https://dl.dropboxusercontent.com/u/95836775/Jool/Offload-2.svg)
 
-Yes, we're now dealing with larger packets, but truth be told, most of the Internet and Transport layers' activity lies in the first few bytes of each packet (i. e. headers). So we mostly get to process n packets for the price of one.
+Simply put, several contiguous packets are merged together into an equivalent, larger one. The card could for example do this by merging IP fragments or even TCP segments (even if that's two layers above). It doesn't matter as long as the change can be seen as completely transparent.
+
+And yes, we're now dealing with heavier pieces of data, but truth be told, most of the Internet and Transport layers' activity lies in the first few bytes of each packet (i. e. headers). So we mostly get to process n packets for the price of one.
 
 This is all fine and dandy, but you start running into trouble when the node is supposed to forward the data. Say the hardware can support a MTU of 1500; this is what happens:
 
