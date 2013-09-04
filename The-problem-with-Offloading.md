@@ -52,7 +52,7 @@ Then apply this to every relevant interface:
 $ sudo ethtool --offload [your interface here] gro off
 ```
 
-"gro" is "Generic Receive Offload". Perhaps it's simply because our kernels don't support them, but we currently don't know for sure why we don't also have to turn off lro (Large receive offload), gso (Large segmentation offload) and perhaps others (see `man ethtool`). If you're not sure, I'd say playing safe would equal getting rid of every variant you see:
+"gro" is "Generic Receive Offload". Perhaps it's simply because our kernels don't support them, but we currently don't know for sure why we don't also have to turn off lro (Large receive offload), gso (Generic segmentation offload) and perhaps others (see `man ethtool`). If you're not sure, I'd say playing safe would equal getting rid of every variant you see:
 
 ```bash
 $ sudo ethtool --offload [your interface here] tso off ufo off gso off gro off lro off
