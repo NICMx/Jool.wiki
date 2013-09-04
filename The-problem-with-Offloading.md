@@ -34,11 +34,11 @@ In step 1 the aggregation happens, which makes step 2 very fast, but then becaus
 
 More importantly, if the emmiter performed [path MTU discovery](http://en.wikipedia.org/wiki/Path_MTU_Discovery), then the optimum MTU computed will be lost in step 1 (because it is not stored in the packet; it is indicated by its size, which step 1 mangles). If the Don't Fragment flag of the IPv4 header is _not_ set, then this will encourage further re-fragmentation. But if the flag IS set, then the packet will be eventually and irremediably dropped as soon as it reaches a lower MTU. Hence, we just created a black hole.
 
-(Well, not completely. A number of conditions are required for the NIC to run offloading. These conditions might rarely and randomly not be met, so certain packets will occasionally not be aggregated, and as such will slip past the hole. If your transport protocol retries enough, instead of having a complete denial of service, you get an extremely -**EXTREMELY**- slow network.)
+(Well, not completely. A number of conditions are required for the NIC to run offloading. These conditions might rarely and randomly not be met, so certain packets will occasionally not be aggregated, and as such will slip past the hole. If your transport protocol retries enough, instead of having a complete denial of service, you get an extremely - **EXTREMELY** - slow network.)
 
 When the forwarding machine is a IPv6 router (or, in Jool's case, a NAT64 translating from IPv4 to 6), this is more immediately a problem because _IPv6 routers are not supposed to fragment packets_ (they are expected to just drop the packet and return an ICMP error message). So your packet will be lost in step 3 _even if the Don't Fragment flag of the original packet was not set_.
 
-And that's it. Offloading for leaf nodes is great, offloading for routers is tr.
+And that's it. Offloading for leaf nodes is great, offloading for routers is trouble.
 
 So, if you want to run Jool, you want to turn off offloading. This is how we start doing it (your mileage might vary):
 
@@ -58,7 +58,7 @@ $ sudo ethtool --offload [your interface here] gro off
 $ sudo ethtool --offload [your interface here] tso off ufo off gso off gro off lro off
 ```
 
-(If you can shed more light into the subject, please let us know (aleiva@nic.mx).)
+(If you can shed more light into the subject, please let us know - aleiva@nic.mx.)
 
 To know your interface's offloading status:
 
