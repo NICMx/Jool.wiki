@@ -1,0 +1,63 @@
+Offloading is a technique meant to optimize network throughput. Born from the observation that processing a single large packet is significantly faster than processing several small ones, the idea is to combine several packets from a common stream on reception and fooling the rest of the system into thinking that the new packet was the real one all along.
+
+Here's and example for the visual-oriented. This is how packets are normally processed (For the moment, assume the Internet layer holds IPv4):
+
+![No offload](https://dl.dropboxusercontent.com/u/95836775/Jool/Offload-1.svg)
+
+There are two streams here. The yellow one consists of three very small packets:
+
+1. 1st packet: bytes 0 through 9.
+2. 2nd packet: bytes 10 to 29.
+3. 3rd packet: bytes 30 to 39.
+
+And the blue one has somewhat larger packets:
+
+1. bytes 0 to 599
+2. bytes 600 to 1199
+3. bytes 1200 to 1799
+
+There are several ways to implement offloading. Pictured below is a simplified version of what a NIC could do:
+
+![Offload done right](https://dl.dropboxusercontent.com/u/95836775/Jool/Offload-2.svg)
+
+Yes, we're now dealing with larger packets, but truth be told, most of the Internet and Transport layers' activity lies in the first few bytes of each packet (i. e. headers). So we mostly get to process n packets for the price of one.
+
+This is all fine and dandy, but you start running into trouble when the node is supposed to forward the data. Say the hardware can support a MTU of 1500; this is what happens:
+
+![Offload on a router](https://dl.dropboxusercontent.com/u/95836775/Jool/Offload-3.svg)
+
+In step 1 the aggregation happens, which makes step 2 very fast, but then because the assembled packet of the blue stream is too big for the outgoing interface, the packet gets fragmented in step 3, which is inefficient.
+
+More importantly, if the emmiter performed path MTU discovery, then the optimum MTU computed will be lost in step 1 (because it is not stored in the packet; it is indicated by its size, which step 1 mangles). If the Don't Fragment flag of the IPv4 header is _not_ set, then this will encourage further re-fragmentation. But if the flag IS set, then the packet will be eventually and irremediably dropped as soon as it reaches a lower MTU. Hence, we just created a black hole.
+
+(Well, not completely. A number of conditions must be met in order for the NIC to run offloading. These conditions might rarely and randomly not be met, so certain packets will occasionally not be aggregated, and as such will slip past the hole. So instead of having a complete denial of service, you get an extremely, **EXTREMELY** slow network.)
+
+When the forwarding machine is a IPv6 router (eg. a NAT64 translating from IPv4 to 6), this is more immediately a problem because _IPv6 routers are not supposed to fragment packets_ (they are expected to just drop the packet and return an ICMP error message). So your packet will be lost in step 3 _even if the Don't Fragment flag of the original packet was not set_.
+
+And that's it.
+
+So, if you want to run Jool, you want to turn off offloading. This is how we start doing it (your mileage might vary):
+
+```bash
+$ sudo apt-get install ethtool
+```
+
+Then do this for every relevant interface:
+
+```bash
+$ sudo ethtool --offload &lt;your interface here&gt; gro off
+```
+
+"gro" is "Generic Receive Offload". Perhaps it's simply because our kernels don't support them, but we currently don't know for sure why we don't also have to turn off lro (Large receive offload), gso (Large segmentation offload) and perhaps others (see man ethtool). If you're not sure, I'd say playing safe would equal shutting down every one you see:
+
+```bash
+$ sudo ethtool --offload &lt;your interface here&gt; tso off ufo off gso off gro off lro off
+```
+
+To know your interface's offloading status:
+
+```bash
+$ sudo ethtool --show-offload &lt;your interface here&gt;
+```
+
+If you can shed more light into the subject, please let us know (aleiva@nic.mx).
