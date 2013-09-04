@@ -42,7 +42,7 @@ So, if you want to run Jool, you want to turn off offloading. This is how we sta
 $ sudo apt-get install ethtool
 ```
 
-Then do this for every relevant interface:
+Then apply this to every relevant interface:
 
 ```bash
 $ sudo ethtool --offload [your interface here] gro off
