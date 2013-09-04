@@ -60,8 +60,10 @@ $ sudo ethtool --offload [your interface here] tso off ufo off gso off gro off l
 
 (If you can shed more light into the subject, please let us know - aleiva@nic.mx.)
 
-To know your interface's offloading status:
+Sometimes ethtool claims it cannot change some of the variants, but keep in mind this is usually because it is not supported and hence it wasn't on in the first place. Have a look at your configuration using
 
 ```bash
 $ sudo ethtool --show-offload [your interface here]
 ```
+
+Cheers!
