@@ -85,6 +85,10 @@ $ modprobe ipv6
 $ sysctl -w net.ipv4.conf.all.forwarding=1
 $ sysctl -w net.ipv6.conf.all.forwarding=1
 $ sysctl -w net.ipv4.conf.all.log_martians=1
+$ sudo ethtool --offload eth0 tso off ufo off gso off gro off lro off
+$ sudo ethtool --offload eth1 tso off ufo off gso off gro off lro off
+$ sudo ethtool --offload eth2 tso off ufo off gso off gro off lro off
+$ sudo ethtool --offload eth3 tso off ufo off gso off gro off lro off
 ```
 
 This time we're not using the default pool, so we have to specify it during insertion:
