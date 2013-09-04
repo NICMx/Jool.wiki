@@ -45,19 +45,19 @@ $ sudo apt-get install ethtool
 Then do this for every relevant interface:
 
 ```bash
-$ sudo ethtool --offload &lt;your interface here&gt; gro off
+$ sudo ethtool --offload [your interface here] gro off
 ```
 
 "gro" is "Generic Receive Offload". Perhaps it's simply because our kernels don't support them, but we currently don't know for sure why we don't also have to turn off lro (Large receive offload), gso (Large segmentation offload) and perhaps others (see man ethtool). If you're not sure, I'd say playing safe would equal shutting down every one you see:
 
 ```bash
-$ sudo ethtool --offload &lt;your interface here&gt; tso off ufo off gso off gro off lro off
+$ sudo ethtool --offload [your interface here] tso off ufo off gso off gro off lro off
 ```
 
 To know your interface's offloading status:
 
 ```bash
-$ sudo ethtool --show-offload &lt;your interface here&gt;
+$ sudo ethtool --show-offload [your interface here]
 ```
 
 If you can shed more light into the subject, please let us know (aleiva@nic.mx).
