@@ -154,8 +154,10 @@ $ sudo sysctl -w net.ipv6.conf.all.forwarding=1
 We've come to realize enabling forwarding does not get you rid of [offloading](http://en.wikipedia.org/wiki/Large_receive_offload). Though it does add too much functionality to routers for comfort, offloading is particularly hazardous in a IPv6-featuring environment since IPv6 routers are not expected to reassemble or create fragments (more details [here](https://github.com/NICMx/NAT64/wiki/The-problem-with-Offloading)). If your kernel supports it, the following command will massively improve performance.
 
 ```bash
-$ sudo ethtool --offload eth0 gso off gro off tso off
+$ sudo ethtool --offload eth0 tso off ufo off gso off gro off lro off
+$ sudo ethtool --offload wlan0 tso off ufo off gso off gro off lro off
 ```
+(If it complains it cannot change something, keep in mind it can already be off; run `sudo ethtool --show-offload [interface]` to figure it out.)
 
 Finally, the RFC demands us to get rid of martian packets (even if it didn't, it's still a good idea). We didn't include it in Jool itself since it comes, often by default, in Linux itself.
 
