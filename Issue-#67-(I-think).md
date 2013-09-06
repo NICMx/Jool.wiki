@@ -8,19 +8,17 @@ I think the problem stems from the fact that there is currently no link between 
 
 # The problem
 
+In the following diagram, when 1::1 sends a packet to 1.1.1.2, Jool picks the first available address it can find as the translated packet's source address. In this case, the answer returns with no problems:
+
 ![Single interface on each side](https://dl.dropboxusercontent.com/u/95836775/Jool/Issue67-1.svg)
 
-When 1::1 sends a packet to 1.1.1.2, Jool picks the first available address it can find as the translated packet's source address. In this case, the answer returns with no problems.
-
-I'll now throw in a second interface:
+When one adds a second IPv4 interface, the outcome depends on where the packet is routed to. Here, the communication is working correcly, but only because Jool just so happened to choose the correct source address.
 
 ![Request to first network](https://dl.dropboxusercontent.com/u/95836775/Jool/Issue67-2.svg)
 
-Same deal. But everything is working correcly only because Jool just so happened to choose the correct source address.
+In this last diagram, 2.2.2.2 doesn't know what to do with the answer because Jool again chose any available address. Unless address 1.1.1.1 runs out of ports, Jool will never use address 2.2.2.1:
 
 ![Request to second network](https://dl.dropboxusercontent.com/u/95836775/Jool/Issue67-3.svg)
-
-In this case, Node C doesn't know what to do with the answer because Jool again chose any available address. Unless address 1.1.1.1 runs out of ports, Jool will never use address 2.2.2.1.
 
 # Workarounds
 
@@ -47,4 +45,4 @@ So if a IPv6 node wants to talk to 2.2.2.2, it has to use prefix 64:10ca::.
 
 ![Proposal](https://dl.dropboxusercontent.com/u/95836775/Jool/Issue67-7.svg)
 
-BIND seems to support mapping IPv4 networks to IPv6 prefixes, so it looks like people has already run into this problem.
+BIND seems to support mapping IPv4 networks to IPv6 prefixes, but I do not know ATM if this is because people has already run into this problem.
