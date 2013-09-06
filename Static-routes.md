@@ -30,7 +30,7 @@ NAT64-master/usr$ ./jool --bib --add <protocols> --bib6=<Ipv6 address>#<"IPv6" p
 which in our example will translate into:
 
 ```bash
-NAT64-master/usr$ ./jool --bib --add --tcp --bib6=1::5#80 --bib4=1.2.3.4#5678
+NAT64-master/usr$ ./jool --bib --add --tcp --bib6=1::1#80 --bib4=1.2.3.4#5678
 ```
 
 ***
@@ -52,7 +52,7 @@ And have fun.
 Yes, the command is a little redundant. You can abbreviate it if you want:
 
 ```bash
-NAT64-master/usr$ ./jool -bat --bib6=1::5#80 --bib4=1.2.3.4#5678
+NAT64-master/usr$ ./jool -bat --bib6=1::1#80 --bib4=1.2.3.4#5678
 ```
 
 Run an operationless version of the `--bib` command to display your current database:
@@ -60,7 +60,7 @@ Run an operationless version of the `--bib` command to display your current data
 ```bash
 $ ./jool --bib
 TCP:
-[Static] 1.2.3.4#5678 - 1::5#80
+[Static] 1.2.3.4#5678 - 1::1#80
   (Fetched 1 entries.)
 UDP:
   (empty)
@@ -90,11 +90,11 @@ $ ./jool -batui --bib6=... --bib4=...
 If you need to remove the binding, replace "add" for "remove" and specify either side of the equation (Mappings are unique on both sides):
 
 ```bash
-NAT64-master/usr$ ./jool --bib --remove --tcp --bib6=1::5#80
+NAT64-master/usr$ ./jool --bib --remove --tcp --bib6=1::1#80
 or
 NAT64-master/usr$ ./jool --bib --remove --tcp --bib4=1.2.3.4#5678
 or
-NAT64-master/usr$ ./jool -brt --bib6=1::5#80
+NAT64-master/usr$ ./jool -brt --bib6=1::1#80
 or
 NAT64-master/usr$ ./jool -brt --bib4=1.2.3.4#5678
 ```
