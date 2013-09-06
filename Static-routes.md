@@ -58,9 +58,9 @@ NAT64-master/usr$ ./jool -bat --bib6=1::5#80 --bib4=1.2.3.4#5678
 If you need to remove the binding, replace "add" for "remove" and specify either side of the equation (Mappings are unique on both sides):
 
 ```bash
-NAT64-master/usr$ ./jool --bib --remove --bib6=1::5#80
+NAT64-master/usr$ ./jool --bib --remove --tcp --bib6=1::5#80
 or
-NAT64-master/usr$ ./jool --bib --remove --bib4=1.2.3.4#5678
+NAT64-master/usr$ ./jool --bib --remove --tcp --bib4=1.2.3.4#5678
 or
 NAT64-master/usr$ ./jool -brt --bib6=1::5#80
 or
