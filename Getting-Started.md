@@ -201,6 +201,8 @@ And then you might want to realize that I just explained NAT to you, except with
 
 See the [next tutorial](https://github.com/NICMx/NAT64/wiki/Multi-interface-and-NAT64-pools) for further insight.
 
+If you want to publish something to the IPv4 network go [here]( https://github.com/NICMx/NAT64/wiki/Static-routes).
+
 # DNS
 
 TODO
