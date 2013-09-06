@@ -1,8 +1,8 @@
-A basic NAT64 installation will give your IPv6 network access to your average IPv4 Internet, but it's a little or very annoying that IPv4 nodes cannot talk to IPv6 ones without the latter having started the conversations.
+When a translation from IPv6 to IPv4 happens, very little is left of the headers of the original packet. Because of this, Jool has to remember who tried to speak with who and on which ports, so when answers arrive, it can figure out which conversation the packet belongs to, and mangle the headers correctly. This is not a quirk of NAT64; traditional NAT lives it as well.
 
-But NAT64 does inherit from NAT the ability to configure manual bindings between inner and outer nodes, so if you want to say, publish a server on your IPv6 network for the entire world to see, read on.
+The database the bindings are stored in is called "Binding Information Base" (BIB). Each record in the database contains a IPv4 address _A_ and its port _b_, and a IPv6 address _C_ and its port _d_. The record basically says, "If a packet towards address _A_ on port _b_ arrives, translate and forward it to address _C_ on port _d_".
 
-Keep in mind that you do not usually publish your entire network because you'd need as many IPv4 addresses as you do IPv6 ones, which sorely defeats most of the purpose of being behind a NAT machine. You usually use static bindings to publish specific services on specific ports on specific servers.
+Why do you need to know that? A basic NAT64 installation will give your IPv6 network access to your average IPv4 Internet, but it's a little or very annoying that IPv4 nodes cannot talk to IPv6 ones without the latter having started the conversations. However, NAT64 does inherit from NAT the ability to configure manual bindings between inner and outer nodes. If you want to say, publish a server on your IPv6 network for the entire world to see, then you have to hack a manual BIB entry into the database.
 
 ![Network design](https://dl.dropboxusercontent.com/u/95836775/Jool/Static-network.svg)
 
@@ -54,6 +54,38 @@ Yes, the command is a little redundant. You can abbreviate it if you want:
 ```bash
 NAT64-master/usr$ ./jool -bat --bib6=1::5#80 --bib4=1.2.3.4#5678
 ```
+
+Run an operationless version of the `--bib` command to display your current database:
+
+```bash
+$ ./jool --bib
+TCP:
+[Static] 1.2.3.4#5678 - 1::5#80
+  (Fetched 1 entries.)
+UDP:
+  (empty)
+ICMP:
+  (empty)
+```
+
+If your output shows a more populated table, it's because Jool has been translating traffic. Static (manual) and dynamic (created by Jool) mappings belong to the same database.
+
+Note that there is not one, but three different BIBs. We added the entry only to the TCP BIB because we used the --tcp parameter.
+
+```bash
+$ # Add an entry to the UDP BIB
+$ ./jool --bib --add --udp --bib6=... --bib4=...
+$ # Add an entry to the TCP and ICMP BIBs
+$ ./jool --bib --add --udp --icmp --bib6=... --bib4=...
+$ # Show the three tables.
+$ ./jool --bib --tcp --udp --icmp
+$ # Show the three BIBs, quick version.
+$ ./jool --bib -tui
+$ # Add an entry to the three BIBs, quicker version.
+$ ./jool -batui --bib6=... --bib4=...
+```
+
+"Hold on!", I hear you scream. "The ICMP protocol doesn't use ports!". But it does use ICMP identifiers, which are very similar. It doesn't really make much sense to create manual ICMP mappings, though, since ICMP identifiers are unpredictable (as opposed to destination ports).
 
 If you need to remove the binding, replace "add" for "remove" and specify either side of the equation (Mappings are unique on both sides):
 
