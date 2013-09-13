@@ -1,5 +1,3 @@
--- (draft)
-
 This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT (though it won't hurt you if you are).
 
 Please note that I cannot teach you how to configure a router, though. The tutorial will run a couple of extremely simple single-client networks and explain the situation so you can build on top of it.
@@ -26,7 +24,7 @@ In order to deploy Jool, you want to throw in a Linux machine:
 
 This computer needs to fulfill the following requirements:
 
-* Kernel version 2.6.38 to 3.9.2. Higher versions are probably fine, but we haven't tested them. (TODO: Document how one normally upgrades or downgrades the kernel?)
+* Kernel version 2.6.38 to 3.9.2. Higher versions are probably fine, but we haven't tested them.
 
 ```bash
 $ uname -r
@@ -166,13 +164,13 @@ $ sudo sysctl -w net.ipv4.conf.all.log_martians=1
 (TODO hey, that looks like it only applies to IPv4)
 ```
 
-And we're done. The following command will stick Jool to your Kernel. It uses by default addresses 192.168.2.1 through 192.168.2.4 as its IPv4 pool, and prefix 64:ff9b::/96 as its IPv6 pool.
+And we're done. The following command will stick Jool to your Kernel. It uses by default addresses 192.168.2.1 through 192.168.2.4 as its IPv4 pool, and prefix 64:ff9b::/96 as its IPv6 pool (more on this later).
 
 ```bash
 $ modprobe jool
 ```
 
-You know you've done everything correctly if you can ping node A from node C using the prefix + node A's address as the target IPv6 address.
+You know you've done everything correctly if you can ping node A from node C using the prefix + node A's address as the target IPv6 address (You _cannot_ contact C from A unless you create [static sessions](https://github.com/NICMx/NAT64/wiki/Static-routes)).
 
 ![Translated pings](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-ICMP.png)
 
@@ -200,8 +198,6 @@ You might realize that all of this is possible because "192.168.0.1" is encoded 
 And then you might want to realize that I just explained NAT to you, except with IPv6 in one side of the equation. Hence "NAT-six-four".
 
 See the [next tutorial](https://github.com/NICMx/NAT64/wiki/Multi-interface-and-NAT64-pools) for further insight.
-
-If you want to publish something to the IPv4 network go [here]( https://github.com/NICMx/NAT64/wiki/Static-routes).
 
 # DNS
 
