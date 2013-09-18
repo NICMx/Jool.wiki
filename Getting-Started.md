@@ -170,7 +170,7 @@ And we're done. The following command will stick Jool to your Kernel. It uses by
 $ modprobe jool
 ```
 
-You know you've done everything correctly if you can ping node A from node C using the prefix + node A's address as the target IPv6 address (You _cannot_ contact C from A unless you create [static sessions](https://github.com/NICMx/NAT64/wiki/Static-routes)).
+You know you've done everything correctly if you can ping node A from node C using the prefix + node A's address as the target IPv6 address (You _cannot_ contact C from A unless you create [static bindings](https://github.com/NICMx/NAT64/wiki/Static-bindings)).
 
 ![Translated pings](https://dl.dropboxusercontent.com/u/95836775/Jool/Windows-ICMP.png)
 
