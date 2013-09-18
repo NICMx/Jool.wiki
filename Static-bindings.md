@@ -99,4 +99,6 @@ or
 NAT64-master/usr$ ./jool -brt --bib4=1.2.3.4#5678
 ```
 
+[Click here](https://github.com/NICMx/NAT64/wiki/Userspace-Application) for more on what the application can be used for.
+
 Suggestions? jool@nic.mx and/or https://github.com/NICMx/NAT64/issues.
