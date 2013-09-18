@@ -99,4 +99,4 @@ or
 NAT64-master/usr$ ./jool -brt --bib4=1.2.3.4#5678
 ```
 
-Suggestions? aleiva@nic.mx and/or https://github.com/NICMx/NAT64/issues.
+Suggestions? jool@nic.mx and/or https://github.com/NICMx/NAT64/issues.
