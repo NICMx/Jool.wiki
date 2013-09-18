@@ -109,6 +109,6 @@ One thing to note: The NAT64 only has one IPv4 pool, and there is no real link b
 
 More details [here](https://github.com/NICMx/NAT64/wiki/Issue-%2367-%28I-think%29).
 
-The RFC is rather vague regarding this behaviour. If you think it should be changed, please [post an issue](https://github.com/NICMx/NAT64/issues?state=open) or mail me (aleiva@nic.mx).
+The RFC is rather vague regarding this behaviour. If you think it should be changed, please [post an issue](https://github.com/NICMx/NAT64/issues?state=open) or mail me (jool@nic.mx).
 
 Thanks.
