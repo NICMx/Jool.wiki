@@ -1,6 +1,6 @@
 -- WIP
 
-This is what you can do with the userspace application under the [usr/](https://github.com/NICMx/NAT64/tree/master/usr) folder. See [Static Routes](https://github.com/NICMx/NAT64/wiki/Static-routes) for an intro.
+This is what you can do with the userspace application under the [usr/](https://github.com/NICMx/NAT64/tree/master/usr) folder. See [Static Bindings](https://github.com/NICMx/NAT64/wiki/Static-Bindings) for an intro.
 
 # --pool6
 
