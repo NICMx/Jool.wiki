@@ -91,7 +91,7 @@ Then some node from the IPv4 side is chatting 6::6 on port 66 using the TCP prot
 
 The BIB is a very fundamental aspect of stateful NAT64. If you want Jool to be able to translate a packet stream, then you need a corresponding record in the BIB.  
 When translating from IPv6 to IPv4, Jool has enough information to create bindings on its own. As such, you do not need to create manual bindings for traffic IPv6 nodes are going to start.  
-Jool cannot create entries when traffic is started from IPv4 because there's not enough information to create the record. If IPv4 nodes are supposed to be able to start communication (eg. you want to publish a IPv6 node's service to the IPv4 world) then you need to create manual bindings ([here's the walkthrough](https://github.com/NICMx/NAT64/wiki/Static-routes)).
+Jool cannot create entries when traffic is started from IPv4 because there's not enough information to create the record. If IPv4 nodes are supposed to be able to start communication (eg. you want to publish a IPv6 node's service to the IPv4 world) then you need to create manual bindings ([here's the walkthrough](https://github.com/NICMx/NAT64/wiki/Static-Bindings)).
 
 (When I say "start communication" I mean the first packet in a stream. If the IPv4 node is going to answer a request from a IPv6, it counts as a packet from the same stream. Hence you don't need static BIB entries for these.)
 
