@@ -58,7 +58,7 @@ $ sudo ethtool --offload [your interface here] gro off
 $ sudo ethtool --offload [your interface here] tso off ufo off gso off gro off lro off
 ```
 
-(If you can shed more light into the subject, please let us know - aleiva@nic.mx.)
+(If you can shed more light into the subject, please let us know - jool@nic.mx.)
 
 Sometimes ethtool claims it cannot change some of the variants, but keep in mind this is usually because it is not supported and hence it wasn't on in the first place. Have a look at your configuration using
 
