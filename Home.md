@@ -65,6 +65,7 @@ Summarizing what has been above describe, next there is a table with the descrip
 
 # Jool (Stateful NAT64)
 Jool is an open source project initially developed by professionals from ITESM and NIC Mexico. It uses the header translation strategy, where only it can initialize the connection from an IPv6 client to an IPv4 server. Jool is developed in Linux kernel space and complies with most of the RFC 6146 standard.  The following sections will describe the main features.
+
 ## Specifications
 Jool is a mechanism that keeps a relation one-to-many, it means that several IPv6 clients have to share the same IPv4 address. NAT64 does not need a special subnet dedicated to represent the IPv4 address space. All the IPv4 addresses are embedded with the special prefix 64::ff9b::/96 so translation can  be performed.
 In order to keep the information about connections, Jool uses two tables for each protocol, the Binding Information Base (BIB) and session table.  The session table contains the following information:
@@ -107,11 +108,14 @@ It is important to mention that the MTU (Maximum Transmission Unit) negotiated b
 ### Network Configuration
 Three computers were needed for the measurement stage: Client IPv6, Server IPv4 and Jool (NAT64); while two network configurations were set up: Client IPv4 – Server IPv4 and Client IPv6 – Jool – Server IPv4. Below both network configurations are shown.
  
+![Figure 1](http://s18.postimg.org/ik7qzf0k9/image.png)
 Figure 1. Network configuration showing Client IPv4 – Server IPv4
 
- 
+ ![Figure 2](http://s18.postimg.org/66uwsiavt/image.png)
 Figure 2. Network configuration showing Client IPv6 – Jool (NAT64) – Server IPv4
+
 The first network (Client IPv4 – Server IPv4) was set in order to achieve baseline data about the latency and throughput values as well as % memory and % CPU usage when Jool is not on the network. The second network (Client IPv6 – Jool – Server IPv4) was set to get latency and throughput values as well as % memory and % CPU usage when Jool is added on the network. At the end, the performance of the network with Jool is compared with the performance of the network without Jool knowing the overload due to the Jool element.
+
 ### Testing tools
 * ICMP: Ping
 * UDP: DNSperf
@@ -120,26 +124,22 @@ The first network (Client IPv4 – Server IPv4) was set in order to achieve base
 ### Jool ICMP Performance
 When the number of multi-users goes from 70 to 100, Jool shows an erratic performance (Figure 3), while OpenBSD having a similar performance seems to react in a smoother way. Considering this erratic performance, Jool has an increment in time of 11,852.17% in comparison with the baseline. Also an increment in time of 25.2% is observed when the number of queries changes (figure 4) and when the packet size changes the increment in time is of 25.5%, respect to the baseline.
 
-  
- 
+![ICMP](http://s18.postimg.org/3qt3enst5/icmp.png)
 
 ### Jool UDP Performance
 When testing UDP protocol, it was observed that both transition mechanisms had problems getting reliable information. When changing the client numbers, OpenBSD shows an increment of 21%, respect to the baseline and Jool v1.0 shows an increment of 104.5% (Figure 6). Also an increment of 156.6% is observed when the number of queries changes. (Figure 7)
 
- 
- 
+![UDP](http://s18.postimg.org/o20cn7vrt/udp.png) 
 
 ### Jool TCP Performance
 When the number of multi-users goes from 70 to 100, Jool shows an increment of 8.02% in the time required to process a petition (Figure 8).  Also an increment in time of 21.85% is observed when the number of queries changes (figure 10) and when the packet size changes, it describes a linear relationship with an increase of only 3.8% compared to baseline (Figure 12).
 
- 
-
- 
-
- 
+ ![TCP](http://s18.postimg.org/avawnp02h/tcp.png) 
 
 ## Functionality
+
 ## Requirements
+
 Operative Systems: Ubuntu, Debian, OpenSuse, Centos
 Kernel version: 
 * 2.6.38-16 or greater 
