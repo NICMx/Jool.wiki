@@ -4,7 +4,7 @@
 
 1. [Introduction](https://github.com/NICMx/NAT64/wiki#introduction)
 2. [Background](https://github.com/NICMx/NAT64/wiki#background)
-	* [IPv4 Address Depletion](https://github.com/NICMx/NAT64/wiki#IPv4 Address Depletion)
+	* [IPv4 Address Depletion](https://github.com/NICMx/NAT64/wiki#ipv4-address-depletion)
 	* [IPv6](https://github.com/NICMx/NAT64/wiki#references)
 	* [Transition mechanisms](https://github.com/NICMx/NAT64/wiki#references)
 	* [NAT64 - Transition Mechanism](https://github.com/NICMx/NAT64/wiki#references)
