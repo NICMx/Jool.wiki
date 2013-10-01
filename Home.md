@@ -23,7 +23,7 @@
 7. Requirements
 8. Considerations
 9. [References](# References)
-10. [FAQs](faqs)
+10. [FAQs](#faqs)
 
 # Introduction
 
