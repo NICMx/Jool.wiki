@@ -41,18 +41,20 @@ IPv6 uses a 128-bit address, allowing 2 ex 128, or approximately 3.4×10 ex 38 a
 Transition mechanisms are needed in order to communicate IPv6 to IPv4 networks.  Many of those mechanisms use tunneling to encapsulate IPv6 traffic within IPv4 networks. This is an imperfect solution, which may increase latency and cause problems with Path MTU Discovery.[3]
 As IPv4 and IPv6 networks are not directly interoperable, these technologies are designed to permit hosts on either network to participate in networking with the opposing network. 
 Transition mechanisms can be generalized into two types: header translation and encapsulation by tunnels. The IETF chose the header translation technique to communicate IPv4 with IPv6 networks. The IETF organism studied four different technologies to become the standard technology to use in this case. The technologies are:
-* •DS-Lite. 
-* •IVI
-* •NAT64
-* •NAT6
+* DS-Lite. 
+* IVI
+* NAT64
+* NAT6
+
 ## NAT64 - Transition Mechanism
 NAT means Network Address Translator, the 64 means the direction from IPv6 to IPv4. It is a transition mechanism which allows connectivity between clients IPv6 and servers IPv4. Usually, the communication is initiated from IPv6 client towards IPv4 server, however, if IPv4 client wants to communicate with IPv6 server, manual configuration is required, making this mechanism less attractive to provide IPv6 services towards IPv4 Internet. 
 Very simplistic NAT64 setup can be thought as a network device (a router) with at least two interfaces. One of these interfaces is connected to an IPv4 network, and another is connected to an IPv6 network. The network is configured in a way that packets from the IPv6 network to the IPv4 network get routed through this router. The router itself performs all the necessary translations needed to transfer packets from the IPv6 network into the IPv4 network, and vice versa.
 The translation isn't symmetric, as IPv6 address space is a lot larger than IPv4 address space (compare: 2128 for IPv6 and 232 for IPv4), so no one-to-one address mapping is possible. Therefore, in order to be able to perform the translation, NAT64 is required to keep the IPv6 to IPv4 address mapping. Such an address mapping is either statically configured by the system administrator (stateless translation), or (more frequently) is created automatically when the first packet from IPv6 network reaches NAT64 to be translated (stateful). After this address binding is created, packets can flow in both directions. Some Nat64 implementations are:
-•	Ecdysis, a NAT64 gateway, includes DNS64
-•	TAYGA, a stateless NAT64 implementation for Linux
-•	OpenBSD brings a packet filter capable of NAT64
-•	Jool, a RFC6146 implementation for Linux (stateful NAT64)
+* Ecdysis, a NAT64 gateway, includes DNS64
+* TAYGA, a stateless NAT64 implementation for Linux
+* OpenBSD brings a packet filter capable of NAT64
+* Jool, a RFC6146 implementation for Linux (stateful NAT64)
+
 ## Stateless vs Stateful
 In (CISCO, 2011), it is found that the big difference with Stateful NAT64 is the elimination of the algorithmic binding between the IPv6 address and the IPv4 address. In exchange, is related to the creation of states, where each state represents connections between n-Clients IPv6 and 1-Server IPv4. There are two tables on a stateful configuration: BIB (Binding Information Base) and Session Tables. Each table has the information of the Source and the Destination, same as an IPv4-only network.
 Stateless NAT64 is very effective and highly fail safe because more as a single-or multiple translators in parallel can be deployed and work all in parallel without a need to synchronize between the translation devices. The key to the stateless translation is in the fact that the IPv4 address is directly embedded in the IPv6 address. A limitation of stateless NAT64 is that only translates the IPv4 options that has a direct counterpart on the IPv6 protocol and does not translate any IPv6 extension header; however, this limitation is not significant in practice [4].
@@ -64,33 +66,35 @@ Jool is an open source project initially developed by professionals from ITESM a
 ## Specifications
 Jool is a mechanism that keeps a relation one-to-many, it means that several IPv6 clients have to share the same IPv4 address. NAT64 does not need a special subnet dedicated to represent the IPv4 address space. All the IPv4 addresses are embedded with the special prefix 64::ff9b::/96 so translation can  be performed.
 In order to keep the information about connections, Jool uses two tables for each protocol, the Binding Information Base (BIB) and session table.  The session table contains the following information:
-•	Source IPv6 address (Client IPv6 address) and source port number (ID in the case of ICMP).
-•	Destination IPv6 address and destination source port (ID in the case of ICMP) containing the prefix and the destination IPv4 address.
-•	Source IPv4 address and source port number (ID in the case of ICMP). This address is given by the IPv4 address pool.
-•	Destination IPv4 address and destination port number (ID in the case of ICMP).
-•	Connection lifetime
+* Source IPv6 address (Client IPv6 address) and source port number (ID in the case of ICMP).
+* Destination IPv6 address and destination source port (ID in the case of ICMP) containing the prefix and the destination IPv4 address.
+* Source IPv4 address and source port number (ID in the case of ICMP). This address is given by the IPv4 address pool.
+* Destination IPv4 address and destination port number (ID in the case of ICMP).
+* Connection lifetime
 The BIB table contains the following transmission address:
-•	Source IPv6 address (Client IPv6 address) and source port number (ID in the case of ICMP).
-•	Source IPv4 address and source port number (ID in the case of ICMP). This address is given by the IPv4 address pool.
+* Source IPv6 address (Client IPv6 address) and source port number (ID in the case of ICMP).
+* Source IPv4 address and source port number (ID in the case of ICMP). This address is given by the IPv4 address pool.
+
 ## RFC6146
 Jool is founded in this standard. It describes stateful NAT64 translation, which allows IPv6-only clients to contact IPv4 servers using unicast UDP, TCP, or ICMP.  One or more public IPv4 addresses assigned to a NAT64 translator are shared among several IPv6-only clients.  
 Jool implements de following components (Defined in the RFC6146 standard):
-•	The translation is done by translating the packet headers according to the IP/ICMP Translation Algorithm defined in [RFC6145].
-•	The IPv4 addresses of IPv4 hosts are algorithmically translated to and from IPv6 addresses by using the algorithm defined in [RFC6052] and an IPv6 prefix assigned to the stateful NAT64 for this specific purpose
-•	The IPv6 addresses of IPv6 hosts are translated to and from IPv4 addresses by installing mappings in the normal Network Address Port Translation (NAPT) manner [RFC3022].
-•	NAT64 is compliant with the recommendations for how NATs should handle UDP [RFC4787], TCP [RFC5382], and ICMP [RFC5508].
-•	NAT64 MUST offer Endpoint-Independent Mapping, Endpoint-Independent Filtering and Address-Dependent Filtering [RFC4787].
+* The translation is done by translating the packet headers according to the IP/ICMP Translation Algorithm defined in [RFC6145].
+* The IPv4 addresses of IPv4 hosts are algorithmically translated to and from IPv6 addresses by using the algorithm defined in [RFC6052] and an IPv6 prefix assigned to the stateful NAT64 for this specific purpose
+* The IPv6 addresses of IPv6 hosts are translated to and from IPv4 addresses by installing mappings in the normal Network Address Port Translation (NAPT) manner [RFC3022].
+* NAT64 is compliant with the recommendations for how NATs should handle UDP [RFC4787], TCP [RFC5382], and ICMP [RFC5508].
+* NAT64 MUST offer Endpoint-Independent Mapping, Endpoint-Independent Filtering and Address-Dependent Filtering [RFC4787].
 Jool also complies with the following statements:
-•	Jool is a device with at least one IPv6 interface and at least one IPv4 interface.
-•	Jool has two pools of addresses: an IPv6 address pool (to represent IPv4 addresses in the IPv6 network) and an IPv4 address pool (to represent IPv6 addresses in the IPv4 network). NAT64 only processes packets that interact with these pools.
-•	Packets from IPv4 are processed only if a state exists (dynamic or static).
-•	Connections can be initiated easily from IPv6 side.
-•	Jool must discard packets in error situations. Jool must send ICMP messages in order to report the error.
-•	Security from the Jool data base.
+* Jool is a device with at least one IPv6 interface and at least one IPv4 interface.
+* Jool has two pools of addresses: an IPv6 address pool (to represent IPv4 addresses in the IPv6 network) and an IPv4 address pool (to represent IPv6 addresses in the IPv4 network). NAT64 only processes packets that interact with these pools.
+* Packets from IPv4 are processed only if a state exists (dynamic or static).
+* Connections can be initiated easily from IPv6 side.
+* Jool must discard packets in error situations. Jool must send ICMP messages in order to report the error.
+* Security from the Jool data base.
+
 ## Configurability
 Jool is developed considering multiple properties that can be configured manually, some of them are: 
-•	Static binding configuration
-•	Session timeout
+* Static binding configuration
+* Session timeout
 ## Performance and Reliability
 When comparing two transition mechanisms, it has been observed that the performance of both of them is similar in general.  On ICMP Protocol, Jool v1.0 performs better than OpenBSD but, in UDP protocol, OpenBSD is clearly better, while in TCP protocol the performance difference is tight.  However, we must consider that Jool is inserted into the Operating System. The performance of Jool v1.0 can be improved if, instead of using standard libraries, specific functions are coded in order to solve some needed functionalities. 
 The testing was done in normal performance computers; none of them were prepared in any special way. All the services were running as usual and the Operating System for the Client and Server computers is Linux with Ubuntu 12.04 LTS while the Operating System for the NAT64 is Linux with Ubuntu 12.04 LTS when testing with Jool v1.0 and Unix with OpenBSD 5.2 when testing with OpenBSD.
@@ -104,9 +108,10 @@ Figure 1. Network configuration showing Client IPv4 – Server IPv4
 Figure 2. Network configuration showing Client IPv6 – Jool (NAT64) – Server IPv4
 The first network (Client IPv4 – Server IPv4) was set in order to achieve baseline data about the latency and throughput values as well as % memory and % CPU usage when Jool is not on the network. The second network (Client IPv6 – Jool – Server IPv4) was set to get latency and throughput values as well as % memory and % CPU usage when Jool is added on the network. At the end, the performance of the network with Jool is compared with the performance of the network without Jool knowing the overload due to the Jool element.
 ### Testing tools
-•	ICMP: Ping
-•	UDP: DNSperf
-•	TCP: Apache Bench
+* ICMP: Ping
+* UDP: DNSperf
+* TCP: Apache Bench
+
 ### Jool ICMP Performance
 When the number of multi-users goes from 70 to 100, Jool shows an erratic performance (Figure 3), while OpenBSD having a similar performance seems to react in a smoother way. Considering this erratic performance, Jool has an increment in time of 11,852.17% in comparison with the baseline. Also an increment in time of 25.2% is observed when the number of queries changes (figure 4) and when the packet size changes the increment in time is of 25.5%, respect to the baseline.
 
@@ -132,13 +137,13 @@ When the number of multi-users goes from 70 to 100, Jool shows an increment of 8
 ## Requirements
 Operative Systems: Ubuntu, Debian, OpenSuse, Centos
 Kernel version: 
-•	2.6.38-16 or greater 
+* 2.6.38-16 or greater 
 
 Also tested in:
-•	2.6.38-16 generic
-•	3.0.0-32 server
-•	3.2.0-45 generic
-•	3.8.0-19 generic
+* 2.6.38-16 generic
+* 3.0.0-32 server
+* 3.2.0-45 generic
+* 3.8.0-19 generic
 
 # Considerations
 The actual software, Jool v1.0, does not have filtering implemented. It is necessary to run again the testing set comparing the performance of Jool v1.0 and Jool v2.0 when standard libraries are replaced for specific functions and filtering is implemented
