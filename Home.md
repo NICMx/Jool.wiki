@@ -23,7 +23,7 @@
 7. [Requirements](https://github.com/NICMx/NAT64/wiki#requirements)
 8. [Considerations](https://github.com/NICMx/NAT64/wiki#considerations)
 9. [References](https://github.com/NICMx/NAT64/wiki#references)
-10. [FAQs](https://github.com/NICMx/NAT64/wiki#faq)
+10. [FAQs](https://github.com/NICMx/NAT64/wiki#faqs)
 
 # Introduction
 
@@ -143,22 +143,20 @@ Also tested in:
 # Considerations
 The actual software, Jool v1.0, does not have filtering implemented. It is necessary to run again the testing set comparing the performance of Jool v1.0 and Jool v2.0 when standard libraries are replaced for specific functions and filtering is implemented
 
+We're missing the following:
+* [Fragmentation](https://github.com/NICMx/NAT64/issues/59) (Jool mostly drops fragments).
+* [Filtering rules] (https://github.com/NICMx/NAT64/issues/41).
+* [Simultaneous open of TCP connections] (https://github.com/NICMx/NAT64/issues/58).
+
 # References
 [1] David Frost (20 April 2011). "Ipv6 traffic volumes going backwards". iTWire. Retrieved 19 February 2012.
 [2] Srisuresh, P., & Holdrege, M. (1999, August). IP Network Address Translator (NAT) Terminology and Considerations. Internet Engineering Task Force, Request for Comments 2663.
 [3] "RFC 6343–Advisory Guidelines for 6to4 Deployment". Tools.ietf.org. Retrieved 20 August 2012.
 [4] CISCO. (2011, July). NAT64—Stateless versus Stateful. Retrieved from CISCO: http://www.cisco.com/en/US/hmpgs/index.html
 
-# FAQ
-Welcome to the ITESM-NAT64 team wiki! Here you can find some information on Jool, an implementation of RFC6146 (stateful NAT64). We aim to be 100% 6146-compliant, though at the moment we're three features away from the goal. We're missing the following:
-* [Fragmentation](https://github.com/NICMx/NAT64/issues/59) (Jool mostly drops fragments).
-* [Filtering rules] (https://github.com/NICMx/NAT64/issues/41).
-* [Simultaneous open of TCP connections] (https://github.com/NICMx/NAT64/issues/58).
+# FAQs
 
-If you already know NAT64, [here](https://github.com/NICMx/NAT64/wiki/Getting-Started) is how to get the software running. Otherwise here's an introduction:
-
-
-(TODO - I'm  not digging these answers; they need more material.)
+** How to get Jool running? **
 
 ** What is NAT64? **
 
