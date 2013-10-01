@@ -71,6 +71,7 @@ In order to keep the information about connections, Jool uses two tables for eac
 * Source IPv4 address and source port number (ID in the case of ICMP). This address is given by the IPv4 address pool.
 * Destination IPv4 address and destination port number (ID in the case of ICMP).
 * Connection lifetime
+
 The BIB table contains the following transmission address:
 * Source IPv6 address (Client IPv6 address) and source port number (ID in the case of ICMP).
 * Source IPv4 address and source port number (ID in the case of ICMP). This address is given by the IPv4 address pool.
@@ -95,10 +96,12 @@ Jool also complies with the following statements:
 Jool is developed considering multiple properties that can be configured manually, some of them are: 
 * Static binding configuration
 * Session timeout
+
 ## Performance and Reliability
 When comparing two transition mechanisms, it has been observed that the performance of both of them is similar in general.  On ICMP Protocol, Jool v1.0 performs better than OpenBSD but, in UDP protocol, OpenBSD is clearly better, while in TCP protocol the performance difference is tight.  However, we must consider that Jool is inserted into the Operating System. The performance of Jool v1.0 can be improved if, instead of using standard libraries, specific functions are coded in order to solve some needed functionalities. 
 The testing was done in normal performance computers; none of them were prepared in any special way. All the services were running as usual and the Operating System for the Client and Server computers is Linux with Ubuntu 12.04 LTS while the Operating System for the NAT64 is Linux with Ubuntu 12.04 LTS when testing with Jool v1.0 and Unix with OpenBSD 5.2 when testing with OpenBSD.
 It is important to mention that the MTU (Maximum Transmission Unit) negotiated between the computers is 1,500 bytes. The ping testing was bounded by this specification.
+
 ### Network Configuration
 Three computers were needed for the measurement stage: Client IPv6, Server IPv4 and Jool (NAT64); while two network configurations were set up: Client IPv4 – Server IPv4 and Client IPv6 – Jool – Server IPv4. Below both network configurations are shown.
  
