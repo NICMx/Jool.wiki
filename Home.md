@@ -156,7 +156,9 @@ We're missing the following:
 
 # FAQs
 
-** How to get Jool running? **
+**How to get Jool running?**
+
+If you already know Jool, [here](https://github.com/NICMx/NAT64/wiki/Getting-Started) is how to get the software running.
 
 **What is NAT64?**
 
