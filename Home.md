@@ -24,6 +24,7 @@
 8. Considerations
 9. [References](# References)
 10. [FAQs](#faqs)
+[FAQs](https://github.com/NICMx/NAT64/wiki#faq)
 
 # Introduction
 
