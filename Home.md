@@ -1,6 +1,6 @@
 ***
 
-# ![title](http://s22.postimg.org/dgnjnnp0t/title.png)Content
+# Content
 
 1. [Introduction](https://github.com/NICMx/NAT64/wiki#introduction)
 2. [Background](https://github.com/NICMx/NAT64/wiki#background)
