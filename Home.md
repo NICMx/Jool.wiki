@@ -23,7 +23,7 @@
 7. Requirements
 8. Considerations
 9. [References](https://github.com/NICMx/NAT64/wiki#references)
-10.[FAQs](https://github.com/NICMx/NAT64/wiki#faq)
+10. [FAQs](https://github.com/NICMx/NAT64/wiki#faq)
 
 # Introduction
 
