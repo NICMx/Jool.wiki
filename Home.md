@@ -22,9 +22,8 @@
 6. Functionality
 7. Requirements
 8. Considerations
-9. [References](# References)
-10. [FAQs](#faqs)
-[FAQs](https://github.com/NICMx/NAT64/wiki#faq)
+9. [References](https://github.com/NICMx/NAT64/wiki#references)
+10.[FAQs](https://github.com/NICMx/NAT64/wiki#faq)
 
 # Introduction
 
