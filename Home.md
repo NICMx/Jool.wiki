@@ -2,26 +2,26 @@
 
 # Content
 
-1. Introduction
-2. Background
-	* IPv4 Address Depletion
-	* IPv6
-	* Transition mechanisms
-	* NAT64 - Transition Mechanism
-	* Stateless vs Stateful
-3. Jool (Stateful NAT64)
-	* Specifications
-	* RFC6146
-4. Configurability
-5. Performance and Reliability
-	* Network Configuration
-	* Testing tools
-	* Jool ICMP Performance
-	* Jool UDP Performance
-	* Jool TCP Performance
-6. Functionality
-7. Requirements
-8. Considerations
+1. [Introduction](https://github.com/NICMx/NAT64/wiki#references)
+2. [Background](https://github.com/NICMx/NAT64/wiki#references)
+	* [IPv4 Address Depletion](https://github.com/NICMx/NAT64/wiki#references)
+	* [IPv6](https://github.com/NICMx/NAT64/wiki#references)
+	* [Transition mechanisms](https://github.com/NICMx/NAT64/wiki#references)
+	* [NAT64 - Transition Mechanism](https://github.com/NICMx/NAT64/wiki#references)
+	* [Stateless vs Stateful](https://github.com/NICMx/NAT64/wiki#references)
+3. [Jool (Stateful NAT64)](https://github.com/NICMx/NAT64/wiki#references)
+	* [Specifications](https://github.com/NICMx/NAT64/wiki#references)
+	* [RFC6146](https://github.com/NICMx/NAT64/wiki#references)
+4. [Configurability](https://github.com/NICMx/NAT64/wiki#references)
+5. [Performance and Reliability](https://github.com/NICMx/NAT64/wiki#references)
+	* [Network Configuration](https://github.com/NICMx/NAT64/wiki#references)
+	* [Testing tools](https://github.com/NICMx/NAT64/wiki#references)
+	* [Jool ICMP Performance](https://github.com/NICMx/NAT64/wiki#references)
+	* [Jool UDP Performance](https://github.com/NICMx/NAT64/wiki#references)
+	* [Jool TCP Performance](https://github.com/NICMx/NAT64/wiki#references)
+6. [Functionality](https://github.com/NICMx/NAT64/wiki#references)
+7. [Requirements](https://github.com/NICMx/NAT64/wiki#references)
+8. [Considerations](https://github.com/NICMx/NAT64/wiki#references)
 9. [References](https://github.com/NICMx/NAT64/wiki#references)
 10. [FAQs](https://github.com/NICMx/NAT64/wiki#faq)
 
