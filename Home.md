@@ -2,9 +2,9 @@
 
 # Content
 
-1. [Introduction](https://github.com/NICMx/NAT64/wiki#references)
-2. [Background](https://github.com/NICMx/NAT64/wiki#references)
-	* [IPv4 Address Depletion](https://github.com/NICMx/NAT64/wiki#references)
+1. [Introduction](https://github.com/NICMx/NAT64/wiki#introduction)
+2. [Background](https://github.com/NICMx/NAT64/wiki#background)
+	* [IPv4 Address Depletion](https://github.com/NICMx/NAT64/wiki#IPv4 Address Depletion)
 	* [IPv6](https://github.com/NICMx/NAT64/wiki#references)
 	* [Transition mechanisms](https://github.com/NICMx/NAT64/wiki#references)
 	* [NAT64 - Transition Mechanism](https://github.com/NICMx/NAT64/wiki#references)
