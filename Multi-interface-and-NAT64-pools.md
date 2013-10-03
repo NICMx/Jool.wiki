@@ -1,3 +1,6 @@
+	-- Sorry, people. We've completely changed our mind regarding this tutorial and are working on a complete redesign.
+	Results should be up by next week. - 2013/10/03.
+
 This is a slightly more complex, alternative scenario. Make sure you've read [the first tutorial](https://github.com/NICMx/NAT64/wiki/Getting-Started), please.
 
 Now that we've seen Jool working, let's throw in some more dedicated hardware (i. e. more network interfaces):
