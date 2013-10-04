@@ -58,9 +58,9 @@ Examples:
 # Display the current addresses.
 ./jool --pool4
 # Remove one of default addresses.
-./jool --pool6 --remove --address 192.168.2.2
+./jool --pool4 --remove --address 192.168.2.2
 # Return the address.
-./jool --pool6 --add --address 192.168.2.2
+./jool --pool4 --add --address 192.168.2.2
 ```
 
 # --bib
