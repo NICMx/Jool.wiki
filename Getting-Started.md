@@ -1,7 +1,6 @@
-This is a tutorial on how get Jool installed and running from scratch. It's intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. I won't even assume you're acquainted with NAT (though it won't hurt you if you are).
+This is a tutorial on how get Jool installed and running from scratch. Its main focuses are compilation and installation, but at the end it will also probe the system in a nonsensical and over-simplified setup so you can see the software running as quickly as possible (for a tutorial actually focused on deployment, see [the second tutorial](https://github.com/NICMx/NAT64/wiki/NAT64-Pools)).
 
-Please note that I cannot teach you how to configure a router, though. The tutorial will run a couple of extremely simple single-client networks and explain the situation so you can build on top of it.
-If you don't need this much theory, maybe you just want to skip to the project's [INSTALL](https://github.com/NICMx/NAT64/blob/master/INSTALL) file instead (which is sort of a summary of this).
+The tutorial is intended for newcomers; I will assume that you know what an IP address is, how to open a terminal, change directories, get permissions, and not much more. Being acquainted with NAT helps but it's not a requirement. If you don't need this much theory, maybe you just want to skip to the project's [INSTALL](https://github.com/NICMx/NAT64/blob/master/INSTALL) file instead (which is sort of a summary of this).
 
 # Background
 
@@ -197,7 +196,7 @@ You might realize that all of this is possible because "192.168.0.1" is encoded 
 
 And then you might want to realize that I just explained NAT to you, except with IPv6 in one side of the equation. Hence "NAT-six-four".
 
-See the [next tutorial](https://github.com/NICMx/NAT64/wiki/Multi-interface-and-NAT64-pools) for further insight.
+See the [next tutorial](https://github.com/NICMx/NAT64/wiki/NAT64-Pools) for further insight.
 
 # DNS
 
