@@ -1,5 +1,5 @@
-	-- Sorry, people. We've completely changed our mind regarding this tutorial and are working on a complete redesign.
-	Results should be up by next week. - 2013/10/03.
+	NOTE: This tutorial is obsolete and we'll leave it up for a while just in case anyone bookmarked.
+	Go to https://github.com/NICMx/NAT64/wiki/NAT64-Pools for the new version.
 
 This is a slightly more complex, alternative scenario. Make sure you've read [the first tutorial](https://github.com/NICMx/NAT64/wiki/Getting-Started), please.
 
