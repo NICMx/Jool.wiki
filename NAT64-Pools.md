@@ -124,7 +124,7 @@ And Jool will memorize that 6:2::10#1234 is related to 4.1.0.3#1234. E will answ
 	Source: 4.1.0.10#80  
 	Destination: 4.1.0.3#1234
 
-And by virtue of its memory, Jool will know it has to tranlate that into
+And by virtue of its memory, Jool will know it has to translate that into
 
 	Source: 64::4.1.0.10#80  
 	Destination: 6:2::10#1234
@@ -177,10 +177,10 @@ If you need more, you can add them using the [userspace application](https://git
 And remember that Linux might have to answer ARP requests for them:
 
 ```bash
-ifconfig eth1 add 4.1.0.3 submask 255.255.255.0 up
-ifconfig eth1 add 4.1.0.4 submask 255.255.255.0 up
-ifconfig eth1 add 4.1.0.5 submask 255.255.255.0 up
-ifconfig eth1 add 4.1.0.6 submask 255.255.255.0 up
+ifconfig eth1 add 4.1.0.3 netmask 255.255.255.0 up
+ifconfig eth1 add 4.1.0.4 netmask 255.255.255.0 up
+ifconfig eth1 add 4.1.0.5 netmask 255.255.255.0 up
+ifconfig eth1 add 4.1.0.6 netmask 255.255.255.0 up
 # etc
 ```
 
