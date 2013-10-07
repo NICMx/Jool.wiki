@@ -6,7 +6,7 @@ There are two reasons why this is done, the second one being more decisive:
 
 ## 1: The defrag module
 
-To avoid fragmentation during IPv4 pre-routing. More info [here](TODO).
+To avoid fragmentation during IPv4 pre-routing. More info [here](https://github.com/NICMx/NAT64/wiki/Quirk:-The-iptables-Conundrum).
 
 ## 2: Netfilter assumes no layer-3 translation
 
