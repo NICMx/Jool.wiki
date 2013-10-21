@@ -20,7 +20,7 @@
 	* [Jool UDP Performance](https://github.com/NICMx/NAT64/wiki#jool-udp-performance)
 	* [Jool TCP Performance](https://github.com/NICMx/NAT64/wiki#jool-tcp-performance)
 6. [Functionality](https://github.com/NICMx/NAT64/wiki#functionality)
-7. [Requirements](https://github.com/NICMx/NAT64/wiki#requirements)
+7. [Hardware and Software Requirements](https://github.com/NICMx/NAT64/wiki#requirements)
 8. [Considerations](https://github.com/NICMx/NAT64/wiki#considerations)
 9. [References](https://github.com/NICMx/NAT64/wiki#references)
 10. [FAQs](https://github.com/NICMx/NAT64/wiki#faqs)
