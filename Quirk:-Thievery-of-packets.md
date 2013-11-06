@@ -18,7 +18,7 @@ To avoid fragmentation during IPv4 pre-routing. More info [here](https://github.
 
 ## 2: Netfilter assumes no layer-3 translation
 
-The thing with the above diagrams is that one would hope that the boxes were protocol-independent. For example, once a packet abandons the PREROUTING box, one would wish that the routing box would read the packet and figure whether it's supposed to look into the IPv4 routing tables or the IPv6 ones.
+The thing with the above diagrams is that one would hope that the boxes were protocol-independent. For example, once a packet abandons the firewall/NAT box, one would wish that the routing box would read the packet and figure whether it's supposed to look into the IPv4 routing tables or the IPv6 ones.
 
 However, that is not the case; the nature of NAT64 is a little too intrusive for Netfilter. There is one road map inside the kernel **per** network protocol. If a IPv4 packet enters the PREROUTING chain, then a IPv4 packet is expected to come out of the chain. This is very easy to prove, so I'll waste a bit of space here:
 
