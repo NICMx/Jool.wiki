@@ -1,5 +1,7 @@
 # (Or, why won't Jool and iptables coexist)
 
+(Please note: This is all based on personal research. The Linux Kernel is a massive behemoth and as such, I might have overlooked some detail. If you know of some feature that trumps the reasoning exposed here, we'd love to hear it - jool@nic.mx)
+
 I need to clear something up first: Netfilter is not the same as iptables. Netfilter is a really low level packet manipulation framework (just hooks really) where anything goes, whereas iptables is a more specific one where Linux implements filtering, mangling and NAT. iptables sits on top of Netfilter. It has more tools to develop with, but also more constraints.
 
 (Despite this, both terms are usually used as synonyms because there is usually pretty much one thing sitting on top of Netfilter, and that one thing is iptables.)
