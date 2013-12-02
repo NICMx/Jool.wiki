@@ -1,3 +1,5 @@
+(Please note: This is all based on personal research. The Linux Kernel is a massive behemoth and as such, I might have overlooked some detail. If you know of some feature that trumps the reasoning exposed here, we'd love to hear it - jool@nic.mx)
+
 If Jool gets to translate a packet, then the packet skips a lot of Linux's network infrastructure.
 
 This is Linux's network pipeline, as we understand it. Packets follow the following roads while traversing the kernel:
