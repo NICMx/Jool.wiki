@@ -33,7 +33,7 @@ $ uname -r
 
 -------------
 
-Warning: It has been recently pointed out to us that the code fails to compile in 3.6.x. Sorry, we're working on it (https://github.com/NICMx/NAT64/issues/71).
+Warning: It has been recently pointed out to us that the code fails to compile in Linux 3.6.x. Sorry, we're working on it (https://github.com/NICMx/NAT64/issues/71).
 
 -------------
 
