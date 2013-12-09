@@ -44,9 +44,15 @@ $ ifconfig
 I can't provide binaries for you to download. Because they depend on architecture, kernel version and maybe other stuff, you will have to compile the source, which means you need a few tools.
 And sorry; we don't have a configure script yet, but here's a walkthrough.
 
+----------
+
+Important note for git users: We no longer use the code's master branch for potentially destructive development. https://github.com/NICMx/NAT64 should _always_ contain the latest stable version, at least until we manage to publish the official website. Even if the git repository has tags, you should stick to the latest commit of the master branch if you want to play safe.
+
+----------
+
 You need:
-* Jool. Press the "Download ZIP" button at https://github.com/NICMx/NAT64.
-* unzip (just to extract Jool).
+* Jool. Either press the "Download ZIP" button at https://github.com/NICMx/NAT64 or (if you use git) run `git clone git@github.com:NICMx/NAT64.git`.
+* unzip (just to extract Jool, if you used the download button above).
 	- Most distros feature it by default.
 * gcc and make. This is distro-specific. Here's a few pointers, depending on your packaging tool:
 	- Apt-get (Debian): `$ apt-get install build-essential`
@@ -66,7 +72,7 @@ You need:
 Now compile it:
 
 ```bash
-$ unzip NAT64-master.zip
+$ unzip NAT64-master.zip # omit this one if you downloaded via git, of course.
 $ cd NAT64-master/mod
 NAT64-master/mod$ make
 ```
