@@ -31,6 +31,12 @@ $ uname -r
 
 ![uname - Sample](https://dl.dropboxusercontent.com/u/95836775/Jool/Linux-uname.png)
 
+-------------
+
+Warning: It has been recently pointed out to us that the code fails to compile in 3.6.x. Sorry, we're working on it (https://github.com/NICMx/NAT64/issues/71).
+
+-------------
+
 * Have at least two interfaces (One for IPv4, one for IPv6).
 
 ```bash
