@@ -33,7 +33,7 @@ $ uname -r
 
 -------------
 
-Warning: It has been recently pointed out to us that the code fails to compile in Linux 3.6.x. Sorry, we're working on it (https://github.com/NICMx/NAT64/issues/71).
+Warning: It has been pointed out to us that the module should not be inserted to a 3.1.2 kernel. Sorry, we're still figuring it out (https://github.com/NICMx/NAT64/issues/72).
 
 -------------
 
