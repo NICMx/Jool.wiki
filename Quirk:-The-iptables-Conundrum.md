@@ -53,9 +53,7 @@ The fact that iptables depends on defrag pretty much means that Jool has to _rep
 
 # The current status
 
-As stated [elsewhere](https://github.com/NICMx/NAT64/wiki), Jool still doesn't properly handle fragments and the feature is currently [under development](https://github.com/NICMx/NAT64/tree/fragmentation).
-
-That might raise a couple of questions:
+Jool now handles fragments correctly! But you might still come up with a couple of questions:
 
 ## I haven't rmmoded iptables. Why does everything seem to work?
 
