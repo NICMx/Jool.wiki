@@ -92,7 +92,8 @@ sysctl -w net.ipv6.conf.all.forwarding=1
 * 4.1.0.2 is more odd. Technically, it _is_ J's address in the 4.1.0.0/24 network, but J doesn't use it to chat the IPv4 nodes. Rather, Jool hogs it up and uses it as source address for all outgoing traffic originated from the IPv6 side. Though it is _only_ used by Jool, we have to ifconfig it so Linux answers ARP requests for it.
 * 64::/96 is a range of addresses. It belongs to Jool, and J can be otherwise unaware of it. Linux doesn't have to ARP reply it because the 6:2::/96 nodes already know to forward prefixed packets to 6:2::2's machine (see the previous sections).
 
-Since the IPv4 address is completely monopolized by Jool, you might wonder if it is possible for J to chat IPv4 nodes. The answer is yes, but a bug currently prevents it from being as elegant as we'd like (TODO: clarify).
+Since the IPv4 address is completely monopolized by Jool, you might wonder if it is possible for J to chat IPv4 nodes. The answer is yes, indirectly: Just like a IPv6 node, J sends IPv6 packets and translates them to IPv4 itself. So, remember to append the prefix when you're using J.
+(Note that this is exactly how normal NAT operates, except it's more glaring here because of IPv6.)
 
 You tell Jool its pool addresses during module insertion. To override the default values, say them out loud:
 
