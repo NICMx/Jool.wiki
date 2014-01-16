@@ -123,7 +123,6 @@ Also tested in:
 The actual software, Jool v1.0, does not have filtering implemented. It is necessary to run again the testing set comparing the performance of Jool v1.0 and Jool v2.0 when standard libraries are replaced for specific functions and filtering is implemented
 
 We're missing the following:
-* [Fragmentation](https://github.com/NICMx/NAT64/issues/59) (Jool mostly drops fragments).
 * [Filtering rules] (https://github.com/NICMx/NAT64/issues/41).
 * [Simultaneous open of TCP connections] (https://github.com/NICMx/NAT64/issues/58).
 
