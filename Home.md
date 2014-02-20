@@ -1,3 +1,6 @@
+	**WARNING**
+	I'm updating the documentation. Please do not expect it to be stable in the following half hour.
+
 ***
 
 # Content
