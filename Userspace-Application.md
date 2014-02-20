@@ -1,11 +1,11 @@
 # Index
 
-1. [--pool6](#wiki-pool6)
-2. [--pool4](#wiki-pool4)
-3. [--bib](#wiki-bib)
-4. [--session](#wiki-session)
-5. [--filtering](#wiki-filtering)
-6. [--translate](#wiki-translate)
+1. [--pool6](#wiki---pool6)
+2. [--pool4](#wiki---pool4)
+3. [--bib](#wiki---bib)
+4. [--session](#wiki---session)
+5. [--filtering](#wiki---filtering)
+6. [--translate](#wiki---translate)
 
 # Introduction
 
@@ -114,7 +114,7 @@ TCP:
   (Fetched 1 entries.)
 ```
 
-Then some node from the IPv4 side is chatting 6::6 on port 66 using the TCP protocol. Jool is fooling the IPv4 node into thinking that 6::6#66's address is 4.4.4.4 on port 44. If you want more details on the relationship (such as the IPv4 node's address), head over to [--session](#session).
+Then some node from the IPv4 side is chatting 6::6 on port 66 using the TCP protocol. Jool is fooling the IPv4 node into thinking that 6::6#66's address is 4.4.4.4 on port 44. If you want more details on the relationship (such as the IPv4 node's address), head over to [--session](#wiki---session).
 
 The BIB is a very fundamental aspect of stateful NAT64. If you want Jool to be able to translate a packet stream, then you need a corresponding record in the BIB.  
 When translating from IPv6 to IPv4, Jool has enough information to create bindings on its own. As such, you do not need to create manual bindings for traffic IPv6 nodes are going to start.  
@@ -130,7 +130,7 @@ About the operations:
 
 * Using `--display`, the application prints Jool's current BIB. `--bib6` and `--bib4` are ignored. This is the default operation.
 * Using `--count`, Jool prints the number of BIB entries per table. `--bib6` and `--bib4` are ignored.
-* Using `--add`, Jool adds the entry resulting from the `--bib6` and `--bib4` parameters to the BIB. Note that the `--bib4` component is an address assigned to the NAT64, so make sure you have added it to the [IPv4 pool](#pool4).
+* Using `--add`, Jool adds the entry resulting from the `--bib6` and `--bib4` parameters to the BIB. Note that the `--bib4` component is an address assigned to the NAT64, so make sure you have added it to the [IPv4 pool](#wiki---pool4).
 * Using `--remove`, Jool deletes the entry. Since both components are unique across all entries from the same table, you only need to supply one of the --bib* arguments.
 
 About the protocols:
