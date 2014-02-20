@@ -53,17 +53,11 @@ Each kernel version combined with each different architecture requires different
 
 On the flip side, kernel modules cannot (AFAIK) have dependencies other than your kernel headers and a good compiler, so the procedure is fairly painless.
 
-----------
-
-By the way, Git users: We no longer use the code's master branch for potentially destructive development. [github.com/NICMx/NAT64](https://github.com/NICMx/NAT64) should _always_ contain the latest stable version. Even if the git repository has tags, you should stick to the latest commit of the master branch if you want to play safe.
-
-Also, note that you will need [autoconf](https://www.gnu.org/software/autoconf/) and [automake](https://www.gnu.org/software/automake/) if you want to compile the userspace application from the git source.
-
-----------
+By the way, git users: We no longer use the code's master branch for potentially destructive development. https://github.com/NICMx/NAT64 should _always_ contain the latest stable version, at least until we manage to publish the official website. Even if the git repository has tags, you should stick to the latest commit of the master branch if you want to play safe.
 
 You need:
 
-* Jool. As stated above, you can download the git source, but using the [official release](download.html) might prove less convoluted.
+* Jool. Either press the "Download ZIP" button at https://github.com/NICMx/NAT64 or clone it with git.
 * unzip (just to extract Jool).
 	- Most distros feature it by default.
 * gcc and make. This is distro-specific. Here's a few pointers, depending on your packaging tool:
@@ -101,7 +95,7 @@ You copy the binaries generated to your system's module pool by running the `mod
 user@node:~/Jool-<version>/mod# make modules_install
 ```
 
-Your system doesn't immediately realize the existence of the new module just by doing that, though. That's `depmod`'s job.
+You'll later activate the module using the `modprobe` command. Thing is, the fact that the module resides in your pool doesn't mean it has already been indexed. Use `depmod` to make `modprobe` aware of the new module:
 
 ```bash
 user@node:~# /sbin/depmod
