@@ -150,6 +150,19 @@ jool --bib --add --udp --bib6 6::6#66 --bib4 4.4.4.4#44
 jool --bib --remove --udp --bib6 6::6#66
 ```
 
+You might ask:
+
+**Since the session tables contain all the information from the Binding Information Bases (BIB) and more, what's the point of the BIBs?**
+
+From the user's perspective, the difference between BIB entries and session entries is meaningful because each of them is queried for their particular reasons:
+
+- You want to query the BIBs when you want to know the IPv4 name the NAT64 has assigned to each of your IPv6 nodes.
+- You want to query the session tables when you want to know who exactly is chatting your IPv6 nodes.
+
+That is by far the most important distinction.
+
+Another one is that if we merged the BIB entries into the session entries, the implementation of static BIB entries would be pretty awkward because they often don't have sessions associated with them.
+
 # --session
 
 Syntax:
