@@ -1,8 +1,5 @@
 Welcome to Jool's documentation site.
 
-	**WARNING**
-	I'm updating the documentation. Please do not expect it to be stable in the following half hour.
-
 # Quick links
 
 If you're completely lost, first [click here for an introduction to NAT64](Introduction-to-NAT64).
