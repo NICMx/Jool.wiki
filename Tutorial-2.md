@@ -150,7 +150,7 @@ If you know your network sniffing, you can see packets being translated on node 
 
 ![Fig.15 - Wireshark output](https://dl.dropboxusercontent.com/u/95836775/Jool2/tut2.1-wireshark.png)
 
-[Here's the libpcap file](download/tut2.1-wireshark.wsk).
+[Here's the libpcap file](https://dl.dropboxusercontent.com/u/95836775/Jool2/tut2.1-wireshark.wsk).
 
 If you publish a server on node A, you can see it from C as well:
 
@@ -228,7 +228,7 @@ In this third scenario a slightly more realistic scenario will be covered, along
 
 I dropped again the wireless interface (for realism and to clear the tutorial of iwconfig), threw in more sensible addresses (in particular, the IPv4 pool is no longer an alien), and made each network more than one node each (but they will still all be Linux, since I'm more comfortable with its routing than anything else's). Also, I will assume that you have no control over the IPv4 nodes so we can no longer configure them in unnatural ways (In the previous tutorial, Jool was the IPv4 node's default gateway, which made no sense). If the IPv6 side is your network and the other side is your IPv4 ISP, then this is probably the case.
 
-This tutorial will still not meddle with the DNS, and more or less as a consequence, the environment will still not be connected to the real IPv6 Internet. I've decided to move that to a [separate tutorial](Tutorial-3), because that no longer has much to do with Jool and people already familiar with DNS64 can skip it.
+This tutorial will still not meddle with the DNS, and more or less as a consequence, the environment will still not be connected to the real IPv6 Internet. I've decided to move that to a [separate tutorial](Tutorial-4), because that no longer has much to do with Jool and people already familiar with DNS64 can skip it.
 
 In case it isn't obvious, the name "J" comes from "Jool", but the "J" in the diagram is not Jool; it is the node _wearing_ Jool. When you read "J" think of the actual computer, and when you read "Jool" think of the kernel module.
 
