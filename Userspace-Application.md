@@ -11,15 +11,15 @@
 
 This is what you can do with the userspace application under the [usr/](https://github.com/NICMx/NAT64/tree/master/usr) folder.
 
-Generate and install the binaries by typing the following:
+Generate the binaries by typing the following:
 
 ```
 # apt-get install libnl-3-dev
 NAT64-master$ cd usr
-NAT64-master/usr$ ./configure
 NAT64-master/usr$ make
-NAT64-master/usr# make install
 ```
+
+The makefile doesn't currently contain a way to install the application, so in the meantime you might just execute the generated binaries by typing `./jool <commands>` in the usr/ folder. Sorry, the installation is covered by [issue #76](https://github.com/NICMx/NAT64/issues/76), and we expect to collapse its [development](https://github.com/NICMx/NAT64/tree/issue75) by 2014-02-26.
 
 libnl-3-dev is a framework the application depends on. That `apt-get` line, of course, is good only if you use that particular packet manager; your mileage might vary. As of 2014-01-21, [this](http://www.carisma.slowglass.com/~tgr/libnl/) is libnl's website.
 
