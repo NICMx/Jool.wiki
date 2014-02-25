@@ -122,8 +122,6 @@ Specifically, we have formally tested the system in the following kernels:
 
 Our second missing feature (see above) means that you cannot firewall your packets being translated. If you need to filter, you're better off placing another node next to the NAT64 to do the task.
 
-Also, there is currently a security concern that might affect you. [Here is the description](https://github.com/NICMx/NAT64/issues/75).
-
 Here's a [list of oddities](Quirks) regarding Jool's design that people might want to debate.
 
 And that's really all you need to know to jump to the [tutorial](Tutorial-1).
