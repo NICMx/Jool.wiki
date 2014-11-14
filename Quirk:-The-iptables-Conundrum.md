@@ -1,4 +1,3 @@
 # Warning!
 
-We're no longer maintaining this.
-The page that used to be here is now at https://jool.mx/quirk-iptables.html.
+This page was deleted because its information has been found to be incorrect or no longer applies to current versions of Jool.
