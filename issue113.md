@@ -4,7 +4,7 @@ It seems we need a communication protocol to get the redundant Jool instances in
 
 So Jool Master (jm) keeps sending the BIB and session databases (there might be value in also sending the pools and the EAMT), perhaps whole (which sounds maybe more efficient CPU-wise), or perhaps in increments (which sounds more efficient bandwidth-wise):
 
-![Fig.1 - Obvious setup](img/133-1.svg)
+![Fig.1 - Obvious setup](133-1.svg)
 
 Jool backup 1 (jb1) doesn't really need to know when jm falls. When that happens, it will have _a_ database and incoming packets will start appearing in its interfaces. Since the database [is being transferred via a different link](http://conntrack-tools.netfilter.org/manual.html#sync-requirements), and therefore jm might be still actually up (just unable to see new traffic), it seems there might be a period where jb1 is receiving the database and also packets... maybe jb1 should ignore traffic until the database is complete... (not sure on this one ATM)
 
@@ -12,7 +12,7 @@ When jm goes back up, it seems Keepalived returns control to jm. Seeing that jm 
 
 Realizing upon activation that he is the master NAT64, jm will request the database to whichever backup currently has control... we need a special packet for that.
 
-![Fig.2 - DB query](img/133-2.svg)
+![Fig.2 - DB query](133-2.svg)
 
 I guess jm will have to ignore traffic until it has received the whole database? Otherwise conflicting mappings will probably be generated.
 
