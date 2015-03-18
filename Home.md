@@ -1,4 +1,3 @@
-# Warning!
+# Hello World
 
-We're no longer maintaining this?
-The page that used to be here is now at https://www.jool.mx/doc-index.html.
+We use the project's wiki for developer documentation. If you're a user, you want to read the [other index](https://www.jool.mx/doc-index.html) instead.
