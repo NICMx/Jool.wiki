@@ -51,14 +51,21 @@ Personally, I feel the absolute correct behaviour would be a failure; the port i
 
 But then, if I then open the connection from _a_, the packets are ignored. _a_'s SYNs arrive at _r_, but they aren't answered, not even by ICMP errors. I don't know if this is because _r_ knows it ran out of masquerading ports (which would imply the kernel comment is incorrect) or because Linux is just flat-out confused (it technically masks the port but the already established connection somehow interferes).
 
-Either way, I feel the kernel's behaviour is wrong. I could accidentally configure a port for both masquerading (particularly, by not specifying --to-ports during the iptables rule) and a service, and the kernel will drop connections silently (ICMP errors would help, I think). I also don't see any of this documented anywhere.
+Either way, I feel the kernel's behaviour is wrong. I could accidentally configure a port for both masquerading (particularly, by not specifying --to-ports during the iptables rule) and a service, and the kernel will drop connections silently (ICMP errors would help, I think). <del>I also don't see any of this documented anywhere</del>.
 
-I guess it's because you don't normally publish services on routers (not true maybe on DHCP and/orDNS). But then again, would it hurt the kernel to "borrow" the port from the TCP port pool when it becomes either masqueraded or "actively" masqueraded?
+<del>I guess it's because you don't normally publish services on routers (not true maybe on DHCP and/orDNS)</del>. But then again, would it hurt the kernel to "borrow" the port from the TCP port pool when it becomes either masqueraded or "actively" masqueraded?
+
+> The Linux implementation uses no privileged ports for masquerading to avoid interfering with 'regular' connections to these ports. Masquerading usually uses ports in the upper range, in Linux this range starts at port 61000 and ends at 61000+4096, which is the default and can easily be changed by editing linux/include/net/ip_masq.h. This also shows that the Linux implementation by default only allows 4096 concurrent connections. To allow masqueraded connections on ports outside of such a port range requires keeping and managing even more information about the state of connections. Linux, for example, simply treats all packets with destination IP = local IP and destination port is inside the range used for masquerading , as packets that have to be demasqueraded, i.e. they are answers to packets that have been masqueraded on their way out.
+> (http://hasenstein.com/linux-ip-nat/diplom/node4.html)
+
+(Crap. Linux's assumptions do not blend well with NAT64.)
 
 --------------------------------------------------
 
-Anyway. What this all means is that it looks like we should be able to remove Stateful NAT64's constraint of two separate addresses without too much fuss. Even though I feel it's plainly wrong.
+<del>Anyway. What this all means is that it looks like we should be able to remove Stateful NAT64's constraint of two separate addresses without too much fuss. Even though I feel it's plainly wrong</del>.
 
-The reason why Stateful Jool requires a separate address is so it won't interfere with local connections. But Linux's masquerade NAT doesn't care about it, so I guess it's natural for Jool to not care either.
+<del>The reason why Stateful Jool requires a separate address is so it won't interfere with local connections. But Linux's masquerade NAT doesn't care about it, so I guess it's natural for Jool to not care either</del>.
 
-... Hmmmmmmmmmmmmmmmmmm. Guess I'm going to drop some mails on the kernel mailing list before I originally expected.
+<del>... Hmmmmmmmmmmmmmmmmmm. Guess I'm going to drop some mails on the kernel mailing list before I originally expected</del>.
+
+Looks like pool4 will have to let the user specify the ports usable by translation. This doesn't look too bad.
