@@ -10,7 +10,7 @@ I started reading the MASQUERADING code in Linux and I stumbled upon this [beaut
 
 It got me wondering... so what is Linux doing to prevent local services and masquerade mappings on the same port from clashing?
 
-The answer is _not much, apparently_. If a connection and a mapping have the same source port, the second one is ignored silently.
+<del>The answer is _not much, apparently_. If a connection and a mapping have the same source port, the second one is ignored silently.</del> http://unix.stackexchange.com/questions/224737
 
 --------------------------------------------------
 
