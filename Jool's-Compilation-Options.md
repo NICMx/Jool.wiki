@@ -4,7 +4,7 @@ Production code should probably never enable these flags. They are intended for 
 
 ## Syntax
 
-	make JOOL_FLAGS="[-DDEBUG] [-DKMEMLEAK] [-DBENCHMARK]"
+	make JOOL_FLAGS="[-DDEBUG] [-DJKMEMLEAK] [-DBENCHMARK]"
 
 ## `-DDEBUG`
 
@@ -25,7 +25,7 @@ Compiles into Jool a [kmemleak](http://lxr.free-electrons.com/source/Documentati
 
 Yes, this is an embarrassing half-assed replacement for the real thing, but it can come in handy when you don't have time to compile another kernel. (Distros don't like to ship with kmemleak.)
 
-Just like the original, `-DKMEMLEAK` is not free: It adds a tree add whenever something is allocated and a tree removal whenever something is destroyed.
+Just like the original, `-DJKMEMLEAK` is not free: It adds a tree add whenever something is allocated and a tree removal whenever something is destroyed.
 
 ## `-DBENCHMARK`
 
