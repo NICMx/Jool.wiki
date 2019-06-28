@@ -6,6 +6,8 @@ Production code should probably never enable these flags. They are intended for 
 
 	make JOOL_FLAGS="[-DDEBUG] [-DJKMEMLEAK] [-DBENCHMARK]"
 
+Only the kernel modules care for `JOOL_FLAGS` at present. (ie. it does nothing on userspace tools.)
+
 ## `-DDEBUG`
 
 [Enables verbose translation](https://jool.mx/en/logging.html).
