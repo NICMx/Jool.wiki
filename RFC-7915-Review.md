@@ -261,3 +261,12 @@ So, speaking as an implementor, defining the lengths in terms of transformations
 > Payload Length: Length of the final IPv6 packet - Length of the IPv6 header (40).
 
 That would also allow big chunks of the earlier quotes to be obviated.
+
+## Source Routing
+
+> if an unexpired source route option
+> is present, then the packet MUST instead be discarded, and an ICMPv4
+> "Destination Unreachable, Source Route Failed" (Type 3, Code 5) error
+> message SHOULD be returned to the sender.
+
+Since the translator has an IPv4 address and belongs to the path, then if its own address matches the last route data address, shouldn't it increase the pointer before testing for expiration?
