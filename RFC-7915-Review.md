@@ -254,6 +254,8 @@ Total Length and Payload Length are a mess:
 
 As a Linux kernel citizen, I have to deal with dumb kernel hacks when computing these lengths. (Well, the current code is messy and I want to simplify it, so I don't know if this will still hold true after a bit of hammering.) In addition, the requirements above seem to be incognizant of the maximum ICMP error lengths (576 and 1280), which as far as I know, have not been officially deprecated anywhere.
 
+(I'm aware that no one takes those maximum lengths seriously, but I need to because of [kernel quirks](https://github.com/NICMx/Jool/blob/60f832deaad1503239d036cf31716713a77383f3/src/mod/common/rfc7915/6to4.c#L77).)
+
 So, speaking as an implementor, defining the lengths in terms of transformations is not useful to me. I'd recommend something more along the lines of
 
 > Total Length: Length of the final IPv4 packet.
