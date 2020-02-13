@@ -46,7 +46,7 @@ And by the way: The expression "X will not be translated" should be defined in a
 
 For the sake of implementation, Jool goes with the original intent. It feels like it's the most properly thought-out one. **SIIT Jool treats AH as a transparent transport protocol. It does not drop it.**
 
-NAT64 Jool drops AH, along with every other unknown transport protocol.
+NAT64 Jool drops AH, along with every other "unknown" transport protocol.
 
 ## Simple Extension Headers
 
@@ -272,3 +272,12 @@ That would also allow big chunks of the earlier quotes to be obviated.
 > message SHOULD be returned to the sender.
 
 Since the translator has an IPv4 address and belongs to the path, then if its own address matches the last route data address, shouldn't it increase the pointer before testing for expiration?
+
+## Meh
+
+> If
+> the translation of this "packet in error" changes the length of the
+> datagram, the Total Length field in the outer IPv6 header MUST be
+> updated.
+
+There is no "Total Length" field in the IPv6 header.
