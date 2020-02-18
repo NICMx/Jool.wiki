@@ -273,7 +273,99 @@ That would also allow big chunks of the earlier quotes to be obviated.
 
 Since the translator has an IPv4 address and belongs to the path, then if its own address matches the last route data address, shouldn't it increase the pointer before testing for expiration?
 
-## Meh
+## Default ICMP errors
+
+> 4.4.  Generation of ICMPv4 Error Message
+>
+> If the IPv4 packet is discarded, then the translator SHOULD be able
+> to send back an ICMPv4 error message to the original sender of the
+> packet, unless the discarded packet is itself an ICMPv4 error
+> message.  The ICMPv4 message, if sent, has a Type of 3 (Destination
+> Unreachable) and a Code of 13 (Communication Administratively
+> Prohibited), unless otherwise specified in this document or in
+> [RFC6146].  The translator SHOULD allow an administrator to configure
+> whether the ICMPv4 error messages are sent, rate-limited, or not
+> sent.
+
+First: I'm assuming that, when the RFC says "Silently drop," the "silent" part of it refers to an ICMP error. In other words, when the RFC says "Silently drop," then the packet should be black-holed and the source should not be informed.
+
+Second: It is not clear whether this section is talking about
+
+1. Packet drops which are not defined as "silent" in the rest of the RFC (or in 6146).
+2. Packet drops caused by implementation idiosyncrasies (such as memory allocation failures).
+3. Both of the above.
+
+I don't think 2 and 3 are correct because implementation-caused errors are usually supposed to be silent. Responding ICMP errors to things like shared socket buffers, detected programming errors or memory allocations failures would probably just fuel the fire.
+
+It is therefore my belief that this section is talking about RFC-defined packet drops which do not include ICMP errors mentions, positive or negative.
+
+That being the case, my opinion is that this section should be removed. Reasons:
+
+1. It's error prone, because it relies on the reader to *find* these undefined ICMP errors in the rest of the RFC.
+2. It's error prone, because it means that any new revisions of the RFC need to be aware of this default ICMP error, and I don't think this has been a success so far. (Arguments below in section 5.4)
+3. I wonder whether these errors should be Parameter Problems instead of 3/13s.
+4. I don't think there are enough undefined ICMPv4 errors to justify an entire section dedicated to them. (I only found two.)
+
+Here are the 7915-undefined ICMP errors that I found:
+
+> Fragmented IPv4 UDP packets that do not contain a UDP checksum (i.e.,
+> the UDP checksum field is zero) are not of significant use on the
+> Internet, and in general will not be translated by the IP/ICMP
+> translator (Section 4.5).
+>
+> (...)
+>
+> 1.  Dropping the packet and generating a system management event that
+>     specifies at least the IP addresses and port numbers of the
+>     packet.
+>
+> (...)
+>
+> A stateless translator cannot compute the UDP checksum of
+> fragmented packets, so when a stateless translator receives the
+> first fragment of a fragmented UDP IPv4 packet and the checksum
+> field is zero, the translator SHOULD drop the packet and generate
+> a system management event that specifies at least the IP
+> addresses and port numbers in the packet.
+
+A Parameter Problem pointing at the checksum would probably be more helpful to the user. We're blocking these packets because they're untranslatable; not because of policies.
+
+> Fragmented ICMP/ICMPv6 packets will not be translated by IP/ICMP
+> translators.
+
+A Parameter Problem pointing at MF or Fragment Offset would probably be more helpful to the user. We're blocking these packets because they're untranslatable; not because of policies.
+
+> 5.4.  Generation of ICMPv6 Error Messages
+>
+> If the IPv6 packet is discarded, then the translator SHOULD send back
+> an ICMPv6 error message to the original sender of the packet, unless
+> the discarded packet is itself an ICMPv6 message.
+>
+> The ICMPv6 message MUST have Type 1 (Destination Unreachable) and
+> Code 1 (Communication with destination administratively prohibited),
+> unless otherwise specified in this document or [RFC6146].  The
+> translator SHOULD allow an administrator to configure whether the
+> ICMPv6 error messages are sent, rate-limited, or not sent.
+
+Same issues as section 4.4. I'd like this section removed as well. Here are the undefined ICMPv6 errors I found:
+
+> Total Length:  If the Next Header field of the Fragment Header is an
+> extension header (except ESP, but including the Authentication
+> Header (AH)), then the packet SHOULD be dropped and logged.
+> 
+> (...)
+> 
+> If the Next Header field of the Fragment Header is an extension
+> header (except ESP), then the packet SHOULD be dropped and logged.
+
+As I mentioned in [Extension Headers (general notes)](#extension-headers-general-notes), I have my doubts whether this ICMP error was intended by the WG or not. It came from an errata I disagree with, and which might have been unaware of section 5.4.
+
+> Fragmented ICMP/ICMPv6 packets will not be translated by IP/ICMP
+> translators.
+
+A Parameter Problem pointing at M or Fragment Offset would probably be more helpful to the user.
+
+## Nitpicks
 
 > If
 > the translation of this "packet in error" changes the length of the
@@ -281,3 +373,22 @@ Since the translator has an IPv4 address and belongs to the path, then if its ow
 > updated.
 
 There is no "Total Length" field in the IPv6 header.
+
+> The translation of this "packet in
+> error" is likely to change the length of the datagram; thus, the
+> Total Length field in the outer IPv4 header MUST be updated.
+
+I don't think there's a situation in which the translation of the inner ICMP error will not change the size of the overall datagram. The translator never generates IPv4 options, so the packet is guaranteed to shrink.
+
+> For
+> extensions not defined in [RFC4884], the translator passes
+> the extensions as opaque bit strings
+>
+> (...)
+>
+> For extensions not defined in [RFC4884], the
+> translator passes the extensions as opaque bit strings
+
+Ok, but this RFC appears to have forgotten to specify what to do with the one extension that IS defined in 4884.
+
+Regardless, it seems extensions should always be passed as opaque bit strings, regardless of whether they are defined in 4884 or not.
