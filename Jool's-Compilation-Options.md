@@ -4,15 +4,15 @@ Production code should probably never enable these flags. They are intended for 
 
 ## Syntax
 
-	make JOOL_FLAGS="[-DDEBUG] [-DJKMEMLEAK]"
+	make CFLAGS_MODULE="[-DDEBUG] [-DJKMEMLEAK]"
 
-Only the kernel modules care for `JOOL_FLAGS` at present. (ie. it does nothing on userspace tools.)
+Only the kernel modules care for `CFLAGS_MODULE` at present. (ie. it does nothing on userspace tools.)
 
 ## `-DDEBUG`
 
 Enable global debug logging, as well as [instance debug logging](https://nicmx.github.io/Jool/en/usr-flags-global.html#logging-debug) by default.
 
-"`make debug`" can be used instead of "`make JOOL_FLAGS=-DDEBUG`", though don't count on it working in future releases.
+"`make debug`" can be used instead of "`make CFLAGS_MODULE=-DDEBUG`", though don't count on it working in future releases.
 
 ## `-DJKMEMLEAK`
 
