@@ -16,7 +16,7 @@ Enable global debug logging, as well as [instance debug logging](https://nicmx.g
 
 ## `-DJKMEMLEAK`
 
-Compiles into Jool a [kmemleak](http://lxr.free-electrons.com/source/Documentation/kmemleak.txt?v=4.7) ripoff. It keeps track of all allocated objects, so long as they are reserved and released via the [malloc wrappers](https://github.com/NICMx/Jool/blob/v3.5.1/include/nat64/mod/common/wkmalloc.h). Prints any leaks once the module is r-modprobed:
+Compiles into Jool a [kmemleak](https://raw.githubusercontent.com/torvalds/linux/2dde18cd1d8fac735875f2e4987f11817cc0bc2c/Documentation/dev-tools/kmemleak.rst) ripoff. It keeps track of all allocated objects, so long as they are reserved and released via the [malloc wrappers](https://github.com/NICMx/Jool/blob/v3.5.1/include/nat64/mod/common/wkmalloc.h). Prints any leaks once the module is r-modprobed:
 
 	$ sudo modprobe -r jool
 	$ dmesg -t | tail
