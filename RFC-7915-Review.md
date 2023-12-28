@@ -211,7 +211,7 @@ Also RFC 7915:
 
 "Translation of fragmented UDP zero-checksum is not happening."
 
-The former is nonsense to me, so Jool implements the latter. There IS a [configuration option](http://jool.mx/en/usr-flags-global.html#amend-udp-checksum-zero) that deals with zero checksum, but it only applies to non-fragmented packets.
+The former is nonsense to me, so Jool implements the latter. There IS a [configuration option](https://nicmx.github.io/Jool/en/usr-flags-global.html#amend-udp-checksum-zero) that deals with zero checksum, but it only applies to non-fragmented packets.
 
 This bug was introduced in RFC 6145. 2765 persistently advocates the drop.
 
